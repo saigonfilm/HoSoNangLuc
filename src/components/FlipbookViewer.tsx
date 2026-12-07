@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { PageFlip } from "page-flip";
 import {
   BookOpen,
@@ -15,7 +16,6 @@ import {
   ChevronsLeft,
   ChevronsRight,
   Download,
-  Film,
   LayoutGrid,
   List,
   Maximize2,
@@ -71,7 +71,11 @@ function PageFlipBook({
   onImageClick,
 }: PageFlipBookProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const poolRef = useRef<HTMLDivElement | null>(null);
+  const mountSeqRef = useRef(0);
+  const [leafState, setLeafState] = useState<{
+    mountId: number;
+    containers: HTMLDivElement[];
+  }>({ mountId: 0, containers: [] });
   const onFlipRef = useRef(onFlip);
   const onReadyRef = useRef(onReady);
   const onImageClickRef = useRef(onImageClick);
@@ -86,28 +90,39 @@ function PageFlipBook({
 
   useEffect(() => {
     const host = hostRef.current;
-    const pool = poolRef.current;
-    if (!host || !pool) return;
+    if (!host) return;
 
-    const items = Array.from(pool.children) as HTMLElement[];
-    if (items.length === 0) return;
+    // Create an imperative inner root for StPageFlip because pageFlip.destroy()
+    // calls `this.block.remove()`. Passing React's `hostRef` directly detaches
+    // React's own DOM node in Strict Mode / resizes, causing blank renders and
+    // `NotFoundError: removeChild` on unmount.
+    const bookRoot = document.createElement("div");
+    bookRoot.style.width = `${stageWidth}px`;
+    bookRoot.style.height = `${pageHeight}px`;
+    host.appendChild(bookRoot);
 
-    // Reset any leftover StPageFlip styles before initializing
-    items.forEach((el) => {
-      el.classList.remove(
-        "stf__item",
-        "--left",
-        "--right",
-        "--simple",
-        "--hard",
-        "--soft"
-      );
-      el.removeAttribute("style");
+    const items: HTMLDivElement[] = PROFILE_PAGES_META.map((meta) => {
+      const el = document.createElement("div");
+      const hasStandaloneBackCover = TOTAL_PAGES % 2 === 0;
+      const isCover =
+        meta.index === 0 ||
+        (hasStandaloneBackCover && meta.index === TOTAL_PAGES - 1);
+      const isLeft = meta.index > 0 && meta.index % 2 === 1;
+      const sideClass = isCover
+        ? meta.index === 0
+          ? "is-cover cover-front"
+          : "is-cover cover-back"
+        : isLeft
+          ? "leaf-left"
+          : "leaf-right";
+      el.className = `flipbook-leaf ${sideClass}`;
+      el.dataset.density = isCover ? "hard" : "soft";
       el.style.width = `${pageWidth}px`;
       el.style.height = `${pageHeight}px`;
+      return el;
     });
 
-    const pageFlip = new PageFlip(host, {
+    const pageFlip = new PageFlip(bookRoot, {
       width: pageWidth,
       height: pageHeight,
       size: "fixed",
@@ -138,19 +153,25 @@ function PageFlipBook({
     pageFlip.loadFromHTML(items);
 
     // Ensure StPageFlip wrapper fills exact host height when autoSize is false
-    const wrapperEl = host.querySelector(".stf__wrapper") as HTMLElement | null;
+    const wrapperEl = bookRoot.querySelector(
+      ".stf__wrapper"
+    ) as HTMLElement | null;
     if (wrapperEl) {
       wrapperEl.style.width = "100%";
       wrapperEl.style.height = "100%";
     }
 
+    const nextMountId = ++mountSeqRef.current;
+    setLeafState({ mountId: nextMountId, containers: items });
     onReadyRef.current(pageFlip);
 
     // Intercept clicks on any content image inside pages to open the Lightbox
     // without triggering StPageFlip page turns
     const findZoomableImage = (target: EventTarget | null): HTMLImageElement | null => {
       if (!(target instanceof HTMLElement)) return null;
-      const frame = target.closest(".photo-frame, .toc-left-card");
+      const frame = target.closest(
+        ".photo-frame, .toc-left-card, .cover-mosaic-tile"
+      );
       if (frame) {
         const img = frame.querySelector("img");
         if (img && !img.classList.contains("cover-bg-photo")) return img;
@@ -158,7 +179,8 @@ function PageFlipBook({
       if (
         target instanceof HTMLImageElement &&
         target.getAttribute("src")?.startsWith("/assets/images/") &&
-        !target.classList.contains("cover-bg-photo")
+        !target.classList.contains("cover-bg-photo") &&
+        !target.classList.contains("spread-bg-img")
       ) {
         return target;
       }
@@ -192,7 +214,7 @@ function PageFlipBook({
       const allImgs = pageEl
         ? Array.from(
             pageEl.querySelectorAll<HTMLImageElement>(
-              'img[src^="/assets/images/"]:not(.cover-bg-photo)'
+              'img[src^="/assets/images/"]:not(.cover-bg-photo):not(.spread-bg-img)'
             )
           )
         : [clickedImg];
@@ -205,61 +227,59 @@ function PageFlipBook({
       onImageClickRef.current(gallery, idx);
     };
 
-    host.addEventListener("mousedown", blockFlipOnPhoto, true);
-    host.addEventListener("pointerdown", blockFlipOnPhoto, true);
-    host.addEventListener("touchstart", blockFlipOnPhoto, true);
-    host.addEventListener("click", handlePhotoClick, true);
+    bookRoot.addEventListener("mousedown", blockFlipOnPhoto, true);
+    bookRoot.addEventListener("pointerdown", blockFlipOnPhoto, true);
+    bookRoot.addEventListener("touchstart", blockFlipOnPhoto, true);
+    bookRoot.addEventListener("click", handlePhotoClick, true);
 
     return () => {
-      host.removeEventListener("mousedown", blockFlipOnPhoto, true);
-      host.removeEventListener("pointerdown", blockFlipOnPhoto, true);
-      host.removeEventListener("touchstart", blockFlipOnPhoto, true);
-      host.removeEventListener("click", handlePhotoClick, true);
+      bookRoot.removeEventListener("mousedown", blockFlipOnPhoto, true);
+      bookRoot.removeEventListener("pointerdown", blockFlipOnPhoto, true);
+      bookRoot.removeEventListener("touchstart", blockFlipOnPhoto, true);
+      bookRoot.removeEventListener("click", handlePhotoClick, true);
       onReadyRef.current(null);
+      setLeafState({ mountId: 0, containers: [] });
 
-      // Neuter StPageFlip's infinite requestAnimationFrame render loop so
-      // React Strict Mode / resizes never have a destroyed instance touching DOM
+      // Neuter StPageFlip's infinite requestAnimationFrame loop and deferred
+      // init timeout so Strict Mode / resizes never touch a destroyed instance
+      pageFlip.off("flip");
       const internal = pageFlip as unknown as {
         render?: {
           render?: () => void;
           drawFrame?: () => void;
+          update?: () => void;
           leftPage?: unknown;
           rightPage?: unknown;
           flippingPage?: unknown;
           bottomPage?: unknown;
         };
+        ui?: {
+          update?: () => void;
+        };
       };
       if (internal.render) {
         internal.render.render = () => {};
         internal.render.drawFrame = () => {};
+        internal.render.update = () => {};
         internal.render.leftPage = null;
         internal.render.rightPage = null;
         internal.render.flippingPage = null;
         internal.render.bottomPage = null;
       }
+      if (internal.ui) {
+        internal.ui.update = () => {};
+      }
 
-      // Move React-managed leaf nodes back into poolRef BEFORE destroy()
-      items.forEach((el) => {
-        el.classList.remove(
-          "stf__item",
-          "--left",
-          "--right",
-          "--simple",
-          "--hard",
-          "--soft"
-        );
-        el.removeAttribute("style");
-        pool.appendChild(el);
-      });
       try {
         pageFlip.destroy();
       } catch {
         // Ignore teardown errors if DOM was already detached
       }
-      host.classList.remove("stf__parent");
-      host.innerHTML = "";
+      if (bookRoot.parentNode === host) {
+        host.removeChild(bookRoot);
+      }
     };
-  }, [pageWidth, pageHeight, isSinglePage]);
+  }, [pageWidth, pageHeight, isSinglePage, stageWidth]);
 
   return (
     <>
@@ -271,39 +291,24 @@ function PageFlipBook({
           height: pageHeight,
         }}
       />
-      <div ref={poolRef} style={{ display: "none" }} aria-hidden="true">
-        {PROFILE_PAGES_META.map((meta) => {
-          const isCover = meta.index === 0 || meta.index === TOTAL_PAGES - 1;
-          const isLeft = meta.index > 0 && meta.index % 2 === 1;
-          const sideClass = isCover
-            ? meta.index === 0
-              ? "is-cover cover-front"
-              : "is-cover cover-back"
-            : isLeft
-              ? "leaf-left"
-              : "leaf-right";
-
-          return (
-            <div
-              key={meta.pageNumber}
-              className={`flipbook-leaf ${sideClass}`}
-              data-density={isCover ? "hard" : "soft"}
-            >
-              <div
-                className="flipbook-leaf-scaler"
-                style={{
-                  zoom: scale,
-                }}
-              >
-                {renderProfilePage(meta.index, onNavigate, {
-                  activePage,
-                  soundEnabled,
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      {leafState.containers.map((container, idx) =>
+        createPortal(
+          <div
+            className="flipbook-leaf-scaler"
+            style={{
+              zoom: scale,
+            }}
+          >
+            {renderProfilePage(idx, onNavigate, {
+              activePage,
+              soundEnabled,
+              isSinglePage,
+            })}
+          </div>,
+          container,
+          `${leafState.mountId}-${idx}`
+        )
+      )}
     </>
   );
 }
@@ -333,7 +338,6 @@ export default function FlipbookViewer() {
   // Panels & modals
   const [showToc, setShowToc] = useState(false);
   const [showThumbs, setShowThumbs] = useState(false);
-  const [activeVideo, setActiveVideo] = useState<"dau" | "cuoi" | null>(null);
   const [lightbox, setLightbox] = useState<{
     items: LightboxItem[];
     index: number;
@@ -413,14 +417,19 @@ export default function FlipbookViewer() {
     return { pageWidth: finalW, pageHeight: finalH };
   }, [viewport.w, viewport.h, isNarrowScreen, isSinglePage]);
 
-  // Center the closed book cover / back cover in landscape double-page mode
-  // Using marginLeft instead of CSS transform avoids GPU bitmap blur on resting text
+  // Center the closed book cover / standalone back cover in landscape double-page mode
   const coverCenterMargin = useMemo(() => {
     if (isSinglePage) return 0;
     if (currentPage === 0) return -pageWidth;
-    if (currentPage >= TOTAL_PAGES - 1) return pageWidth;
+    if (TOTAL_PAGES % 2 === 0 && currentPage >= TOTAL_PAGES - 1) return pageWidth;
     return 0;
   }, [isSinglePage, currentPage, pageWidth]);
+
+  const isAtEnd = isSinglePage
+    ? currentPage >= TOTAL_PAGES - 1
+    : TOTAL_PAGES % 2 === 1
+      ? currentPage >= TOTAL_PAGES - 2
+      : currentPage >= TOTAL_PAGES - 1;
 
   const handleFlipEvent = useCallback((idx: number) => {
     setCurrentPage(idx);
@@ -469,14 +478,14 @@ export default function FlipbookViewer() {
   useEffect(() => {
     if (!isAutoPlay) return;
     const id = setInterval(() => {
-      if (currentPage >= TOTAL_PAGES - 1) {
+      if (isAtEnd) {
         setIsAutoPlay(false);
         return;
       }
       flipbookRef.current?.flipNext("top");
     }, 4500);
     return () => clearInterval(id);
-  }, [isAutoPlay, currentPage]);
+  }, [isAutoPlay, isAtEnd]);
 
   const handleOpenLightbox = useCallback(
     (items: LightboxItem[], startIndex: number) => {
@@ -548,7 +557,6 @@ export default function FlipbookViewer() {
       } else if (e.key === "Escape") {
         setShowToc(false);
         setShowThumbs(false);
-        setActiveVideo(null);
         setZoom(1);
       }
     };
@@ -627,9 +635,13 @@ export default function FlipbookViewer() {
     }
   };
 
-  // Format human-readable spread label (e.g. "01" / "02–03" / "18")
+  // Format human-readable spread label (e.g. "01" / "02–03" / "16–17")
   const spreadLabel = useMemo(() => {
-    if (isSinglePage || currentPage === 0 || currentPage >= TOTAL_PAGES - 1) {
+    if (
+      isSinglePage ||
+      currentPage === 0 ||
+      (TOTAL_PAGES % 2 === 0 && currentPage >= TOTAL_PAGES - 1)
+    ) {
       return `${String(currentPage + 1).padStart(2, "0")}`;
     }
     const left = currentPage % 2 === 1 ? currentPage : currentPage - 1;
@@ -663,26 +675,6 @@ export default function FlipbookViewer() {
           </div>
 
           <div className="viewer-header-actions">
-            <button
-              type="button"
-              className="hdr-btn"
-              onClick={() => setActiveVideo("dau")}
-              title="Xem Video Đầu Trang (videodau.mp4)"
-            >
-              <Film size={15} />
-              <span className="hdr-btn-label">Video Đầu</span>
-            </button>
-
-            <button
-              type="button"
-              className="hdr-btn"
-              onClick={() => setActiveVideo("cuoi")}
-              title="Xem Video Cuối Trang (videocuoi.mp4)"
-            >
-              <Film size={15} />
-              <span className="hdr-btn-label">Video Cuối</span>
-            </button>
-
             <button
               type="button"
               className={`hdr-btn ${showToc ? "active" : ""}`}
@@ -778,7 +770,7 @@ export default function FlipbookViewer() {
             type="button"
             className="side-nav-btn next"
             onClick={handleNext}
-            disabled={currentPage >= TOTAL_PAGES - 1}
+            disabled={isAtEnd}
             aria-label="Trang tiếp theo"
             title="Trang tiếp theo (→)"
           >
@@ -861,7 +853,7 @@ export default function FlipbookViewer() {
               type="button"
               className="dock-btn"
               onClick={handleNext}
-              disabled={currentPage >= TOTAL_PAGES - 1}
+              disabled={isAtEnd}
               title="Trang sau (→)"
               aria-label="Trang sau"
             >
@@ -871,7 +863,7 @@ export default function FlipbookViewer() {
               type="button"
               className="dock-btn"
               onClick={() => flipToPage(TOTAL_PAGES - 1)}
-              disabled={currentPage >= TOTAL_PAGES - 1}
+              disabled={isAtEnd}
               title="Đến bìa sau (End)"
               aria-label="Đến bìa sau"
             >
@@ -1042,7 +1034,7 @@ export default function FlipbookViewer() {
                       marginTop: 2,
                     }}
                   >
-                    10 Phần &bull; 18 Trang chuẩn xuất bản
+                    {TOTAL_PAGES} Trang chuẩn xuất bản
                   </div>
                 </div>
                 <button
@@ -1063,12 +1055,12 @@ export default function FlipbookViewer() {
                 >
                   <span className="drawer-toc-num">00</span>
                   <div className="drawer-toc-body">
-                    <div className="drawer-toc-name">Trang Bìa &amp; Mục Lục</div>
+                    <div className="drawer-toc-name">Trang Bìa</div>
                     <div className="drawer-toc-desc">
-                      Bìa chính Sai Gon Film Productions &amp; Danh mục nội dung
+                      Bìa chính Hồ sơ Năng lực Sài Gòn Phim
                     </div>
                   </div>
-                  <span className="drawer-toc-pg">01–02</span>
+                  <span className="drawer-toc-pg">01</span>
                 </button>
 
                 {TOC_CHAPTERS.map((ch, i) => {
@@ -1285,80 +1277,6 @@ export default function FlipbookViewer() {
                   setLightboxZoom((z) => (z > 1 ? 1 : 1.75))
                 }
               />
-            </div>
-          </div>
-        )}
-
-        {/* ==================== VIDEO SHOWCASE MODAL ==================== */}
-        {activeVideo && (
-          <div
-            className="video-modal-overlay"
-            onClick={() => setActiveVideo(null)}
-          >
-            <div
-              className="video-modal-card"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="video-modal-head">
-                <div>
-                  <div
-                    style={{ fontSize: 13.5, fontWeight: 800, color: "#fff" }}
-                  >
-                    {activeVideo === "dau"
-                      ? "SAI GON FILM PRODUCTIONS — VIDEO ĐẦU TRANG (INTRO LOGO)"
-                      : "SAI GON FILM PRODUCTIONS — VIDEO CUỐI TRANG (SHOWREEL ĐỐI TÁC)"}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 11,
-                      color: "rgba(255,255,255,0.6)",
-                      marginTop: 2,
-                    }}
-                  >
-                    “Chọn lối tiên phong” — Công ty CP Công nghệ Truyền hình Sài
-                    Gòn Phim
-                  </div>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <button
-                    type="button"
-                    className={`hdr-btn ${activeVideo === "dau" ? "active" : ""}`}
-                    onClick={() => setActiveVideo("dau")}
-                    style={{ height: 30, fontSize: 11 }}
-                  >
-                    Video Đầu
-                  </button>
-                  <button
-                    type="button"
-                    className={`hdr-btn ${activeVideo === "cuoi" ? "active" : ""}`}
-                    onClick={() => setActiveVideo("cuoi")}
-                    style={{ height: 30, fontSize: 11 }}
-                  >
-                    Video Cuối
-                  </button>
-                  <button
-                    type="button"
-                    className="dock-btn"
-                    onClick={() => setActiveVideo(null)}
-                    aria-label="Đóng video"
-                  >
-                    <X size={18} />
-                  </button>
-                </div>
-              </div>
-              <div className="video-modal-body">
-                <video
-                  key={activeVideo}
-                  src={
-                    activeVideo === "dau"
-                      ? "/videos/videodau.mp4"
-                      : "/videos/videocuoi.mp4"
-                  }
-                  controls
-                  autoPlay
-                  playsInline
-                />
-              </div>
             </div>
           </div>
         )}

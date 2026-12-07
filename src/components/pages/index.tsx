@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
-import { Page01Cover, Page02Toc } from "./CoverAndTocPages";
+import { Page01Cover } from "./CoverAndTocPages";
 import {
   Page03OpenLetter,
   Page04About,
+  PageBusinessLicense,
   Page05VisionMission,
 } from "./CompanyOverviewPages";
 import {
@@ -31,7 +32,10 @@ export interface RenderPageOptions {
   isStaticPreview?: boolean;
   activePage?: number;
   soundEnabled?: boolean;
+  isSinglePage?: boolean;
 }
+
+export const TOTAL_PAGES = 18;
 
 export function renderProfilePage(
   index: number,
@@ -41,21 +45,19 @@ export function renderProfilePage(
   const opts: RenderPageOptions =
     typeof options === "boolean" ? { isStaticPreview: options } : options ?? {};
 
+  const isLastPageActive = opts.activePage === TOTAL_PAGES - 1;
+
+  void onNavigate;
+
   switch (index) {
     case 0:
-      return (
-        <Page01Cover
-          isStaticPreview={opts.isStaticPreview}
-          isActive={opts.activePage === 0}
-          soundEnabled={opts.soundEnabled}
-        />
-      );
+      return <Page01Cover />;
     case 1:
-      return <Page02Toc onNavigate={onNavigate} />;
+      return <Page04About />;
     case 2:
       return <Page03OpenLetter />;
     case 3:
-      return <Page04About />;
+      return <PageBusinessLicense />;
     case 4:
       return <Page05VisionMission />;
     case 5:
@@ -86,7 +88,7 @@ export function renderProfilePage(
       return (
         <Page18BackCover
           isStaticPreview={opts.isStaticPreview}
-          isActive={opts.activePage === TOTAL_PAGES - 1}
+          isActive={isLastPageActive}
           soundEnabled={opts.soundEnabled}
         />
       );
@@ -94,5 +96,3 @@ export function renderProfilePage(
       return null;
   }
 }
-
-export const TOTAL_PAGES = 18;

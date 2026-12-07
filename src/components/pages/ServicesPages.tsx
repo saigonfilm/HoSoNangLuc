@@ -8,14 +8,12 @@ export function Page06FilmProduction() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 03</span>
             <span className="top-bar-sec">Lĩnh Vực Hoạt Động</span>
           </div>
           <SaigonFilmLogo height={36} />
         </div>
 
         <div className="sec-head" style={{ marginBottom: 14 }}>
-          <div className="sec-eyebrow">Core Services &bull; Business Areas</div>
           <h2 className="sec-title">
             CÁC DỊCH VỤ &amp; <span>SẢN XUẤT PHIM</span>
           </h2>
@@ -298,7 +296,6 @@ export function Page07AdvertisingEvents() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 03</span>
             <span className="top-bar-sec">Quảng Cáo &amp; Tổ Chức Sự Kiện</span>
           </div>
           <SaigonFilmLogo height={36} />
@@ -454,7 +451,7 @@ export function Page07AdvertisingEvents() {
                 <div
                   style={{ fontSize: 10, color: "var(--muted)", marginTop: 2 }}
                 >
-                  Product Launching
+                  Giới thiệu sản phẩm mới
                 </div>
               </div>
               <div
@@ -474,7 +471,7 @@ export function Page07AdvertisingEvents() {
                 <div
                   style={{ fontSize: 10, color: "var(--muted)", marginTop: 2 }}
                 >
-                  Brand Activation &amp; Gala
+                  Gala &amp; Tri ân khách hàng
                 </div>
               </div>
               <div
@@ -494,7 +491,7 @@ export function Page07AdvertisingEvents() {
                 <div
                   style={{ fontSize: 10, color: "var(--muted)", marginTop: 2 }}
                 >
-                  Exhibition &amp; Summit
+                  Hội nghị &amp; Triển lãm trong nước
                 </div>
               </div>
               <div
@@ -514,7 +511,7 @@ export function Page07AdvertisingEvents() {
                 <div
                   style={{ fontSize: 10, color: "var(--muted)", marginTop: 2 }}
                 >
-                  Live Concert &amp; Livestream
+                  Ca nhạc &amp; Truyền hình trực tiếp
                 </div>
               </div>
             </div>
@@ -569,7 +566,6 @@ export function Page08ConsultingResearch() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 03</span>
             <span className="top-bar-sec">
               Tư Vấn &amp; Nghiên Cứu Thị Trường
             </span>
@@ -911,7 +907,6 @@ export function Page09OohAndOcop() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 03</span>
             <span className="top-bar-sec">
               Thi Công Quảng Cáo &amp; Hình Ảnh Sản Phẩm
             </span>
@@ -920,9 +915,6 @@ export function Page09OohAndOcop() {
         </div>
 
         <div className="sec-head" style={{ marginBottom: 14 }}>
-          <div className="sec-eyebrow">
-            OOH Construction &amp; Commercial Visuals
-          </div>
           <h2 className="sec-title">
             THI CÔNG <span>PANO, BẢNG HIỆU, LED</span> &amp; HÌNH ẢNH THƯƠNG MẠI
           </h2>

@@ -76,11 +76,23 @@
 }
 
 .profile-page .top-bar-sec {
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
   letter-spacing: 0.9px;
-  color: var(--muted);
+  color: var(--noir);
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-page .top-bar-sec::before {
+  content: "";
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--red);
+  display: inline-block;
 }
 
 .profile-page .top-bar-logo {
@@ -251,8 +263,87 @@
   transform: scale(1);
 }
 
-.profile-page img[src^="/assets/images/"]:not(.cover-bg-photo) {
+.profile-page img[src^="/assets/images/"]:not(.cover-bg-photo):not(.spread-bg-img) {
   cursor: zoom-in;
+}
+
+/* Seamless Double-Page Panoramic Background (Trang 02 + Trang 03) */
+.profile-page.has-spread-bg {
+  background: #ffffff;
+}
+
+.profile-page .spread-bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.profile-page .spread-bg-img {
+  position: absolute;
+  top: 0;
+  width: 1588px;
+  height: 1123px;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.profile-page .spread-bg-img.spread-bg-left {
+  left: 0;
+}
+
+.profile-page .spread-bg-img.spread-bg-right {
+  left: -794px;
+}
+
+.profile-page .spread-bg-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.62) 48%,
+    rgba(255, 255, 255, 0.76) 100%
+  );
+  pointer-events: none;
+}
+
+.profile-page.has-spread-bg .card,
+.profile-page.has-spread-bg .card-white {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(255, 255, 255, 0.78);
+}
+
+.profile-page.has-spread-bg .card-accent {
+  background: rgba(253, 242, 243, 0.88);
+}
+
+.profile-page.has-spread-bg .card-dark {
+  background: rgba(17, 19, 23, 0.88);
+}
+
+.profile-page.has-spread-bg .letter-body {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #111317;
+  font-weight: 500;
+}
+
+.profile-page.has-spread-bg .letter-quote {
+  background: rgba(253, 242, 243, 0.72);
+}
+
+.profile-page.has-spread-bg .top-bar {
+  border-bottom-color: rgba(17, 19, 23, 0.16);
+}
+
+.profile-page.has-spread-bg .page-footer {
+  border-top-color: rgba(17, 19, 23, 0.18);
 }
 
 .profile-page .photo-caption {
@@ -325,64 +416,274 @@
   );
 }
 
-/* ================= PAGE 1: COVER ================= */
+/* ================= PAGE 1: COVER (RED GEOMETRIC EDITORIAL STYLE) ================= */
 .profile-page.cover-page {
   background: #ffffff;
-  color: var(--white);
+  color: var(--noir);
 }
 
-.profile-page .cover-bg-photo {
+/* Bold top-left crimson geometric anchor blocks */
+.profile-page .cover-red-block {
+  position: absolute;
+  background: #D91E2A;
+  border-radius: 26px;
+  transform: rotate(-36deg);
+  z-index: 2;
+}
+
+.profile-page .cover-red-block-1 {
+  width: 225px;
+  height: 235px;
+  left: -68px;
+  top: 138px;
+}
+
+.profile-page .cover-red-block-2 {
+  width: 175px;
+  height: 175px;
+  left: -76px;
+  top: 432px;
+}
+
+.profile-page .cover-red-block-3 {
+  width: 185px;
+  height: 195px;
+  left: -68px;
+  top: 718px;
+}
+
+/* Diagonal rounded-diamond photo mosaic */
+.profile-page .cover-mosaic-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.profile-page .cover-mosaic-tile {
+  position: absolute;
+  border-radius: 24px;
+  overflow: hidden;
+  transform: rotate(-36deg);
+  box-shadow: 0 14px 30px rgba(15, 20, 30, 0.2);
+  background: #1B1E24;
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+
+.profile-page .cover-mosaic-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: rotate(36deg) scale(1.44);
+  transition: transform 0.28s ease;
+}
+
+.profile-page .cover-mosaic-tile:hover img {
+  transform: rotate(36deg) scale(1.52);
+}
+
+.profile-page .cover-mosaic-tile.tile-1 {
+  width: 230px;
+  height: 230px;
+  left: 204px;
+  top: 215px;
+}
+
+.profile-page .cover-mosaic-tile.tile-2 {
+  width: 184px;
+  height: 184px;
+  left: 52px;
+  top: 452px;
+}
+
+.profile-page .cover-mosaic-tile.tile-3 {
+  width: 204px;
+  height: 204px;
+  left: 396px;
+  top: 374px;
+}
+
+.profile-page .cover-mosaic-tile.tile-4 {
+  width: 174px;
+  height: 174px;
+  left: 242px;
+  top: 584px;
+}
+
+.profile-page .cover-mosaic-tile.tile-5 {
+  width: 170px;
+  height: 170px;
+  left: 552px;
+  top: 538px;
+}
+
+.profile-page .cover-mosaic-tile.tile-6 {
+  width: 176px;
+  height: 176px;
+  left: 92px;
+  top: 722px;
+}
+
+/* Top-Right Logo */
+.profile-page .cover-logo-top-right {
+  position: absolute;
+  top: 42px;
+  right: 44px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.profile-page .cover-est-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  color: #D91E2A;
+  text-transform: uppercase;
+}
+
+/* Bottom-Left Semi-Circle Video Frame with Small Red Rectangular Border Tiles */
+.profile-page .cover-semi-video-wrap {
+  position: absolute;
+  left: 0;
+  top: 622px;
+  width: 420px;
+  height: 470px;
+  z-index: 5;
+}
+
+.profile-page .cover-semi-tiles-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 48%;
-  opacity: 1;
-  filter: contrast(1.08) saturate(1.1);
+  pointer-events: none;
+  z-index: 3;
 }
 
-.profile-page .cover-overlay {
-  display: none;
-}
-
-.profile-page .cover-red-band {
+.profile-page .cover-semi-video-clip {
   position: absolute;
-  top: 0;
   left: 0;
-  width: 14px;
-  height: 100%;
-  background: linear-gradient(to bottom, var(--red) 0%, var(--red-dark) 65%, var(--gold) 100%);
-  z-index: 4;
-}
-
-.profile-page .cover-content {
-  position: relative;
-  height: 100%;
-  padding: 28px 40px 26px 48px;
+  top: 72px;
+  width: 318px;
+  height: 326px;
+  border-radius: 0 210px 210px 0;
+  overflow: hidden;
+  background: #E4E5E8;
+  box-shadow: inset -6px 0 18px rgba(0, 0, 0, 0.08);
+  z-index: 2;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
 }
 
-.profile-page .cover-video-frame {
-  margin-top: 12px;
-  width: 100%;
-  height: 404px;
-  flex-shrink: 0;
-  border: none;
-  background: transparent;
-  position: relative;
-  box-shadow: none;
-}
-
-.profile-page .cover-video-frame video {
+.profile-page .cover-semi-video-clip video {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
-  mix-blend-mode: multiply;
-  filter: brightness(1.18) contrast(1.22);
+}
+
+/* Bottom-Right Title & Company Block */
+.profile-page .cover-bottom-right {
+  position: absolute;
+  right: 44px;
+  bottom: 42px;
+  width: 356px;
+  z-index: 6;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.profile-page .cover-hsnl-title {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.6px;
+  color: #111317;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.profile-page .cover-hsnl-title span {
+  display: block;
+  color: #D91E2A;
+}
+
+.profile-page .cover-br-divider {
+  width: 68px;
+  height: 3px;
+  background: #D91E2A;
+  border-radius: 99px;
+  margin: 14px 0 12px auto;
+}
+
+.profile-page .cover-br-company {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #14181F;
+  letter-spacing: 0.35px;
+  line-height: 1.42;
+  text-transform: uppercase;
+}
+
+.profile-page .cover-br-company-brand {
+  font-size: 14px;
+  font-weight: 900;
+  color: #D91E2A;
+  letter-spacing: 0.8px;
+}
+
+.profile-page .cover-br-services-list {
+  list-style: none;
+  margin: 12px 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.profile-page .cover-br-services-list li {
+  position: relative;
+  padding-right: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #2B303A;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.profile-page .cover-br-services-list li::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: #D91E2A;
+}
+
+.profile-page .cover-br-contact {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #D5DAE2;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #374151;
+  line-height: 1.6;
+  width: 100%;
+}
+
+.profile-page .cover-br-contact strong {
+  color: #111317;
 }
 
 .profile-page .back-video-frame {
@@ -404,180 +705,14 @@
   display: block;
 }
 
-.profile-page .cover-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.profile-page .cover-logo-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #ffffff;
-  padding: 8px 18px;
-  border-radius: 9px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
-}
-
-.profile-page .cover-logo {
-  height: 58px;
-  width: auto;
-  display: block;
-}
-
-.profile-page .cover-year-pill {
-  border: 1.5px solid rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.14);
-  padding: 7px 16px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2.2px;
-  color: #fff;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
-  text-transform: uppercase;
-}
-
-.profile-page .cover-hero {
-  margin-top: 14px;
-}
-
-.profile-page .cover-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: #FFE49E;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 1px 3px rgba(0, 0, 0, 0.95);
-}
-
-.profile-page .cover-kicker::before {
-  content: "";
-  width: 34px;
-  height: 2.5px;
-  background: var(--red);
-}
-
-.profile-page .cover-title {
-  font-size: 42px;
-  font-weight: 900;
-  line-height: 1.03;
-  letter-spacing: -1px;
-  text-transform: uppercase;
-  color: #fff;
-  margin: 0;
-  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.95);
-}
-
-.profile-page .cover-title .accent {
-  color: #FF3B4A;
-  display: block;
-}
-
-.profile-page .cover-company {
-  margin-top: 10px;
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  color: #ffffff;
-  text-transform: uppercase;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.95);
-}
-
-.profile-page .cover-slogan-box {
-  margin-top: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--red);
-  padding: 8px 18px;
-  border-radius: 4px;
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
-
-.profile-page .cover-slogan-box span {
-  font-weight: 400;
-  opacity: 0.9;
-  font-style: italic;
-  text-transform: none;
-  letter-spacing: 0.4px;
-}
-
-.profile-page .cover-strip-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.profile-page .cover-strip-card {
-  height: 118px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  position: relative;
-}
-
-.profile-page .cover-strip-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.profile-page .cover-strip-label {
+.profile-page .cover-red-band {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: 0;
-  right: 0;
-  padding: 20px 12px 9px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.profile-page .cover-services-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 16px;
-}
-
-.profile-page .cover-service-chip {
-  background: rgba(0, 0, 0, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  color: #ffffff;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 99px;
-}
-
-.profile-page .cover-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.45);
-  padding-top: 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  color: #ffffff;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.95);
-}
-
-.profile-page .cover-footer strong {
-  color: #fff;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--red) 0%, var(--red-dark) 65%, var(--gold) 100%);
+  z-index: 4;
 }
 
 /* ================= PAGE 2: TABLE OF CONTENTS ================= */

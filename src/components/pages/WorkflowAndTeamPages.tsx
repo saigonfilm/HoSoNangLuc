@@ -8,14 +8,12 @@ export function Page10WorkflowTvcDoc() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 04</span>
             <span className="top-bar-sec">Quy Trình Triển Khai</span>
           </div>
           <SaigonFilmLogo height={36} />
         </div>
 
         <div className="sec-head" style={{ marginBottom: 14 }}>
-          <div className="sec-eyebrow">Production Workflow</div>
           <h2 className="sec-title">
             QUY TRÌNH SẢN XUẤT <span>TVC &amp; PHIM TÀI LIỆU</span>
           </h2>
@@ -317,16 +315,12 @@ export function Page11WorkflowReportage() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 04</span>
             <span className="top-bar-sec">Quy Trình Phóng Sự &amp; Hậu Trường</span>
           </div>
           <SaigonFilmLogo height={36} />
         </div>
 
         <div className="sec-head" style={{ marginBottom: 12 }}>
-          <div className="sec-eyebrow">
-            Reportage Workflow &amp; Behind The Scenes
-          </div>
           <h2 className="sec-title">
             QUY TRÌNH <span>PHIM PHÓNG SỰ (9 BƯỚC)</span> &amp; TÁC NGHIỆP
           </h2>
@@ -514,14 +508,12 @@ export function Page12TeamAndOrg() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 05</span>
             <span className="top-bar-sec">Nhân Sự &amp; Cơ Cấu Tổ Chức</span>
           </div>
           <SaigonFilmLogo height={36} />
         </div>
 
         <div className="sec-head" style={{ marginBottom: 14 }}>
-          <div className="sec-eyebrow">Organization &amp; Key Personnel</div>
           <h2 className="sec-title">
             CƠ CẤU TỔ CHỨC &amp; <span>NHÂN SỰ CHỦ CHỐT</span>
           </h2>
@@ -777,16 +769,12 @@ export function Page13Equipment() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 06</span>
             <span className="top-bar-sec">Năng Lực Máy Móc &amp; Thiết Bị</span>
           </div>
           <SaigonFilmLogo height={36} />
         </div>
 
         <div className="sec-head" style={{ marginBottom: 14 }}>
-          <div className="sec-eyebrow">
-            Equipment &amp; Technical Infrastructure
-          </div>
           <h2 className="sec-title">
             NĂNG LỰC <span>MÁY MÓC, THIẾT BỊ</span> &amp; HẠ TẦNG
           </h2>

@@ -11,7 +11,6 @@ export function Page14TvPrograms() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 07</span>
             <span className="top-bar-sec">
               Chương Trình Chuyên Đề &amp; Phát Sóng
             </span>
@@ -20,7 +19,6 @@ export function Page14TvPrograms() {
         </div>
 
         <div className="sec-head" style={{ marginBottom: 14 }}>
-          <div className="sec-eyebrow">TV Programs &amp; Media Booking</div>
           <h2 className="sec-title">
             CÁC CHƯƠNG TRÌNH <span>CHUYÊN ĐỀ TRUYỀN HÌNH</span>
           </h2>
@@ -262,14 +260,12 @@ export function Page15Portfolio() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 07</span>
             <span className="top-bar-sec">Dự Án Tiêu Biểu</span>
           </div>
           <SaigonFilmLogo height={36} />
         </div>
 
         <div className="sec-head" style={{ marginBottom: 12 }}>
-          <div className="sec-eyebrow">Featured Portfolio</div>
           <h2 className="sec-title">
             DỰ ÁN TIÊU BIỂU <span>ĐÃ THỰC HIỆN</span>
           </h2>
@@ -429,7 +425,6 @@ export function Page16Partners() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 08</span>
             <span className="top-bar-sec">
               Đối Tác &amp; Khách Hàng Tiêu Biểu
             </span>
@@ -438,7 +433,6 @@ export function Page16Partners() {
         </div>
 
         <div className="sec-head" style={{ marginBottom: 14 }}>
-          <div className="sec-eyebrow">Partners &amp; Trusted Clients</div>
           <h2 className="sec-title">
             ĐỐI TÁC &amp; <span>KHÁCH HÀNG TIÊU BIỂU</span>
           </h2>
@@ -635,7 +629,6 @@ export function Page17LegalProfile() {
       <div className="page-inner">
         <div className="top-bar">
           <div className="top-bar-left">
-            <span className="top-bar-tag">Phần 09</span>
             <span className="top-bar-sec">
               Thông Tin Pháp Lý &amp; Năng Lực Hợp Tác
             </span>
@@ -644,7 +637,6 @@ export function Page17LegalProfile() {
         </div>
 
         <div className="sec-head" style={{ marginBottom: 16 }}>
-          <div className="sec-eyebrow">Legal Profile &amp; Bidding Readiness</div>
           <h2 className="sec-title">
             THÔNG TIN <span>PHÁP LÝ</span> &amp; NĂNG LỰC HỢP TÁC
           </h2>
@@ -691,7 +683,7 @@ export function Page17LegalProfile() {
               <tr>
                 <th>Trụ sở chính</th>
                 <td>
-                  1/5E1 Ngô Tất Tố, Phường 22, Quận Bình Thạnh, TP. Hồ Chí Minh
+                  1/5E1 Ngô Tất Tố, Phường Thạnh Mỹ Tây, TP. Hồ Chí Minh
                 </td>
               </tr>
               <tr>
@@ -884,7 +876,7 @@ export function Page18BackCover({
               textTransform: "uppercase",
             }}
           >
-            Phần 10 &bull; Contact Us
+            Liên Hệ
           </span>
           <span
             style={{
@@ -981,9 +973,9 @@ export function Page18BackCover({
             <div className="contact-card">
               <div className="contact-lbl">Trụ sở chính</div>
               <div className="contact-val">
-                1/5E1 Ngô Tất Tố, P. 22,
+                1/5E1 Ngô Tất Tố, Phường Thạnh Mỹ Tây,
                 <br />
-                Quận Bình Thạnh, TP. Hồ Chí Minh
+                TP. Hồ Chí Minh
               </div>
             </div>
             <div className="contact-card">
