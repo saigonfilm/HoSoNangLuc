@@ -15,37 +15,37 @@ export function Page01Cover() {
       <div className="cover-mosaic-layer">
         <div className="cover-mosaic-tile tile-1">
           <img
-            src="/assets/images/g4_30.jpg"
+            src="/assets/images/g4_30.webp"
             alt="Phim Điện Ảnh & Hình ảnh Đô thị 4K — Metro TP.HCM & Landmark 81"
           />
         </div>
         <div className="cover-mosaic-tile tile-2">
           <img
-            src="/assets/images/g1_13.jpg"
+            src="/assets/images/g1_13.webp"
             alt="Truyền Hình & Livestream Đa Góc Máy"
           />
         </div>
         <div className="cover-mosaic-tile tile-3">
           <img
-            src="/assets/images/g4_36.jpg"
+            src="/assets/images/g4_36.webp"
             alt="Ekip Sản Xuất Phim & TVC 4K"
           />
         </div>
         <div className="cover-mosaic-tile tile-4">
           <img
-            src="/assets/images/g4_35.jpg"
+            src="/assets/images/g4_35.webp"
             alt="Ghi hình Flycam chuẩn 4K — Di sản Văn hóa Huế"
           />
         </div>
         <div className="cover-mosaic-tile tile-5">
           <img
-            src="/assets/images/g4_32.jpg"
+            src="/assets/images/g4_32.webp"
             alt="Tổ Chức Sự Kiện Sân Khấu Ánh Sáng"
           />
         </div>
         <div className="cover-mosaic-tile tile-6">
           <img
-            src="/assets/images/g4_27.jpg"
+            src="/assets/images/g4_27.webp"
             alt="Sản Xuất Phim Quảng Cáo TVC Thương Hiệu"
           />
         </div>

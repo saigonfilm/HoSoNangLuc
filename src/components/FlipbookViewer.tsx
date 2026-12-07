@@ -49,6 +49,7 @@ interface PageFlipBookProps {
   pageWidth: number;
   pageHeight: number;
   isSinglePage: boolean;
+  isMobile: boolean;
   startPage: number;
   activePage: number;
   soundEnabled: boolean;
@@ -62,6 +63,7 @@ function PageFlipBook({
   pageWidth,
   pageHeight,
   isSinglePage,
+  isMobile,
   startPage,
   activePage,
   soundEnabled,
@@ -137,7 +139,7 @@ function PageFlipBook({
       usePortrait: isSinglePage,
       autoSize: false,
       showCover: true,
-      mobileScrollSupport: false,
+      mobileScrollSupport: true,
       clickEventForward: true,
       useMouseEvents: true,
       swipeDistance: 25,
@@ -295,9 +297,16 @@ function PageFlipBook({
         createPortal(
           <div
             className="flipbook-leaf-scaler"
-            style={{
-              zoom: scale,
-            }}
+            style={
+              isMobile
+                ? {
+                    transform: `scale(${scale})`,
+                    transformOrigin: "top left",
+                  }
+                : {
+                    zoom: scale,
+                  }
+            }
           >
             {renderProfilePage(idx, onNavigate, {
               activePage,
@@ -343,6 +352,24 @@ export default function FlipbookViewer() {
     index: number;
   } | null>(null);
   const [lightboxZoom, setLightboxZoom] = useState(1);
+  const [lightboxPan, setLightboxPan] = useState({ x: 0, y: 0 });
+  const lightboxTouchRef = useRef<{
+    mode: "none" | "pinch" | "pan";
+    startDist: number;
+    startZoom: number;
+    startX: number;
+    startY: number;
+    panX: number;
+    panY: number;
+  }>({
+    mode: "none",
+    startDist: 0,
+    startZoom: 1,
+    startX: 0,
+    startY: 0,
+    panX: 0,
+    panY: 0,
+  });
   const [showHint, setShowHint] = useState(true);
 
   const soundRef = useRef(soundEnabled);
@@ -353,17 +380,26 @@ export default function FlipbookViewer() {
     setMounted(true);
 
     const updateSize = () => {
-      if (stageRef.current) {
-        setViewport({
-          w: stageRef.current.clientWidth,
-          h: stageRef.current.clientHeight,
-        });
+      const winW = window.innerWidth;
+      const winH = window.innerHeight;
+      let nextW: number;
+      let nextH: number;
+
+      if (winW <= 820) {
+        // On mobile, stage scrolls vertically so measure window bounds directly
+        nextW = winW;
+        nextH = Math.max(460, winH - 52);
+      } else if (stageRef.current) {
+        nextW = stageRef.current.clientWidth;
+        nextH = stageRef.current.clientHeight;
       } else {
-        setViewport({
-          w: window.innerWidth,
-          h: Math.max(460, window.innerHeight - 140),
-        });
+        nextW = winW;
+        nextH = Math.max(460, winH - 140);
       }
+
+      setViewport((prev) =>
+        prev.w === nextW && prev.h === nextH ? prev : { w: nextW, h: nextH }
+      );
     };
 
     updateSize();
@@ -392,12 +428,26 @@ export default function FlipbookViewer() {
   }, []);
 
   // Compute responsive single/double mode & exact A4 page dimensions
-  const isNarrowScreen = viewport.w < 820;
+  const isNarrowScreen = viewport.w <= 820;
   const isSinglePage = isNarrowScreen || forceSinglePage;
 
+  // Keep native pinch-zoom clean on mobile by resetting programmatic zoom
+  useEffect(() => {
+    if (isNarrowScreen && zoom !== 1) {
+      setZoom(1);
+    }
+  }, [isNarrowScreen, zoom]);
+
   const { pageWidth, pageHeight } = useMemo(() => {
-    const padX = isNarrowScreen ? 24 : 116;
-    const padY = isNarrowScreen ? 16 : 20;
+    if (isNarrowScreen) {
+      // On mobile: use full screen width & allow natural vertical scrolling (no height squishing)
+      const finalW = Math.max(280, Math.min(BASE_PAGE_W, Math.floor(viewport.w - 16)));
+      const finalH = Math.floor(finalW / PAGE_RATIO);
+      return { pageWidth: finalW, pageHeight: finalH };
+    }
+
+    const padX = 116;
+    const padY = 20;
     const availW = Math.max(240, viewport.w - padX);
     const availH = Math.max(320, viewport.h - padY);
 
@@ -491,6 +541,7 @@ export default function FlipbookViewer() {
     (items: LightboxItem[], startIndex: number) => {
       setLightbox({ items, index: startIndex });
       setLightboxZoom(1);
+      setLightboxPan({ x: 0, y: 0 });
     },
     []
   );
@@ -498,6 +549,7 @@ export default function FlipbookViewer() {
   const handleCloseLightbox = useCallback(() => {
     setLightbox(null);
     setLightboxZoom(1);
+    setLightboxPan({ x: 0, y: 0 });
   }, []);
 
   const handleLightboxStep = useCallback((delta: number) => {
@@ -508,7 +560,59 @@ export default function FlipbookViewer() {
       return { ...prev, index: nextIdx };
     });
     setLightboxZoom(1);
+    setLightboxPan({ x: 0, y: 0 });
   }, []);
+
+  const handleLightboxTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      lightboxTouchRef.current = {
+        mode: "pinch",
+        startDist: Math.hypot(dx, dy) || 1,
+        startZoom: lightboxZoom,
+        startX: 0,
+        startY: 0,
+        panX: lightboxPan.x,
+        panY: lightboxPan.y,
+      };
+    } else if (e.touches.length === 1 && lightboxZoom > 1) {
+      lightboxTouchRef.current = {
+        mode: "pan",
+        startDist: 0,
+        startZoom: lightboxZoom,
+        startX: e.touches[0].clientX,
+        startY: e.touches[0].clientY,
+        panX: lightboxPan.x,
+        panY: lightboxPan.y,
+      };
+    }
+  };
+
+  const handleLightboxTouchMove = (e: React.TouchEvent) => {
+    const state = lightboxTouchRef.current;
+    if (state.mode === "pinch" && e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const nextZoom = Math.max(
+        1,
+        Math.min(4, Number(((dist / state.startDist) * state.startZoom).toFixed(2)))
+      );
+      setLightboxZoom(nextZoom);
+      if (nextZoom <= 1.02) {
+        setLightboxPan({ x: 0, y: 0 });
+      }
+    } else if (state.mode === "pan" && e.touches.length === 1 && lightboxZoom > 1) {
+      const dx = e.touches[0].clientX - state.startX;
+      const dy = e.touches[0].clientY - state.startY;
+      setLightboxPan({ x: state.panX + dx, y: state.panY + dy });
+    }
+  };
+
+  const handleLightboxTouchEnd = () => {
+    lightboxTouchRef.current.mode = "none";
+  };
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -661,7 +765,7 @@ export default function FlipbookViewer() {
         <header className="viewer-header">
           <div className="viewer-brand">
             <div className="viewer-brand-logo-wrap">
-              <SaigonFilmLogo height={34} withBadge />
+              <SaigonFilmLogo height={isNarrowScreen ? 26 : 34} withBadge />
             </div>
             <div className="viewer-brand-divider" />
             <div className="viewer-brand-text">
@@ -672,6 +776,32 @@ export default function FlipbookViewer() {
                 {currentMeta.section} &bull; {currentMeta.title}
               </div>
             </div>
+          </div>
+
+          {/* Compact page navigation shown only on mobile (replaces bottom dock) */}
+          <div className="mobile-header-nav" aria-label="Chuyển trang">
+            <button
+              type="button"
+              className="mobile-nav-btn"
+              onClick={handlePrev}
+              disabled={currentPage === 0}
+              aria-label="Trang trước"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <span className="mobile-nav-count">
+              {String(currentPage + 1).padStart(2, "0")}
+              <span>/{TOTAL_PAGES}</span>
+            </span>
+            <button
+              type="button"
+              className="mobile-nav-btn"
+              onClick={handleNext}
+              disabled={isAtEnd}
+              aria-label="Trang sau"
+            >
+              <ChevronRight size={16} />
+            </button>
           </div>
 
           <div className="viewer-header-actions">
@@ -690,9 +820,9 @@ export default function FlipbookViewer() {
 
             <button
               type="button"
-              className="hdr-btn"
+              className="hdr-btn hdr-btn-print"
               onClick={() => window.print()}
-              title="In ấn bản A4 đầy đủ 18 trang"
+              title={`In ấn bản A4 đầy đủ ${TOTAL_PAGES} trang`}
             >
               <Printer size={15} />
               <span className="hdr-btn-label">In A4</span>
@@ -749,10 +879,11 @@ export default function FlipbookViewer() {
             >
               {mounted && (
                 <PageFlipBook
-                  key={`${isSinglePage ? "single" : "double"}-${pageWidth}x${pageHeight}`}
+                  key={`${isSinglePage ? "single" : "double"}-${isNarrowScreen ? "m" : "d"}-${pageWidth}x${pageHeight}`}
                   pageWidth={pageWidth}
                   pageHeight={pageHeight}
                   isSinglePage={isSinglePage}
+                  isMobile={isNarrowScreen}
                   startPage={currentPage}
                   activePage={currentPage}
                   soundEnabled={soundEnabled}
@@ -1172,43 +1303,53 @@ export default function FlipbookViewer() {
               </div>
 
               <div className="lightbox-actions">
-                <button
-                  type="button"
-                  className="dock-btn"
-                  onClick={() =>
-                    setLightboxZoom((z) =>
-                      Math.max(1, Number((z - 0.35).toFixed(2)))
-                    )
-                  }
-                  disabled={lightboxZoom <= 1}
-                  title="Thu nhỏ (-)"
-                  aria-label="Thu nhỏ ảnh"
+                <div
+                  className="lightbox-zoom-controls"
+                  style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
                 >
-                  <ZoomOut size={16} />
-                </button>
-                <button
-                  type="button"
-                  className="dock-zoom-label"
-                  onClick={() => setLightboxZoom(1)}
-                  title="Khôi phục 100%"
-                >
-                  {Math.round(lightboxZoom * 100)}%
-                </button>
-                <button
-                  type="button"
-                  className="dock-btn"
-                  onClick={() =>
-                    setLightboxZoom((z) =>
-                      Math.min(3, Number((z + 0.35).toFixed(2)))
-                    )
-                  }
-                  disabled={lightboxZoom >= 3}
-                  title="Phóng to (+)"
-                  aria-label="Phóng to ảnh"
-                >
-                  <ZoomIn size={16} />
-                </button>
-                <div className="dock-divider" />
+                  <button
+                    type="button"
+                    className="dock-btn"
+                    onClick={() => {
+                      setLightboxZoom((z) => {
+                        const next = Math.max(1, Number((z - 0.35).toFixed(2)));
+                        if (next <= 1) setLightboxPan({ x: 0, y: 0 });
+                        return next;
+                      });
+                    }}
+                    disabled={lightboxZoom <= 1}
+                    title="Thu nhỏ (-)"
+                    aria-label="Thu nhỏ ảnh"
+                  >
+                    <ZoomOut size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    className="dock-zoom-label"
+                    onClick={() => {
+                      setLightboxZoom(1);
+                      setLightboxPan({ x: 0, y: 0 });
+                    }}
+                    title="Khôi phục 100%"
+                  >
+                    {Math.round(lightboxZoom * 100)}%
+                  </button>
+                  <button
+                    type="button"
+                    className="dock-btn"
+                    onClick={() =>
+                      setLightboxZoom((z) =>
+                        Math.min(3, Number((z + 0.35).toFixed(2)))
+                      )
+                    }
+                    disabled={lightboxZoom >= 3}
+                    title="Phóng to (+)"
+                    aria-label="Phóng to ảnh"
+                  >
+                    <ZoomIn size={16} />
+                  </button>
+                  <div className="dock-divider" />
+                </div>
                 <button
                   type="button"
                   className="dock-btn"
@@ -1253,15 +1394,20 @@ export default function FlipbookViewer() {
             <div
               className="lightbox-stage"
               onClick={(e) => e.stopPropagation()}
+              onTouchStart={handleLightboxTouchStart}
+              onTouchMove={handleLightboxTouchMove}
+              onTouchEnd={handleLightboxTouchEnd}
               onWheel={(e) => {
                 if (e.deltaY < 0) {
                   setLightboxZoom((z) =>
                     Math.min(3, Number((z + 0.15).toFixed(2)))
                   );
                 } else {
-                  setLightboxZoom((z) =>
-                    Math.max(1, Number((z - 0.15).toFixed(2)))
-                  );
+                  setLightboxZoom((z) => {
+                    const next = Math.max(1, Number((z - 0.15).toFixed(2)));
+                    if (next <= 1) setLightboxPan({ x: 0, y: 0 });
+                    return next;
+                  });
                 }
               }}
             >
@@ -1270,12 +1416,17 @@ export default function FlipbookViewer() {
                 alt={lightbox.items[lightbox.index]?.caption}
                 className={`lightbox-img ${lightboxZoom > 1 ? "is-zoomed" : ""}`}
                 style={{
-                  transform: `scale(${lightboxZoom})`,
+                  transform: `translate3d(${lightboxPan.x}px, ${lightboxPan.y}px, 0) scale(${lightboxZoom})`,
                   transformOrigin: "center center",
                 }}
-                onClick={() =>
-                  setLightboxZoom((z) => (z > 1 ? 1 : 1.75))
-                }
+                onClick={() => {
+                  if (lightboxZoom > 1) {
+                    setLightboxZoom(1);
+                    setLightboxPan({ x: 0, y: 0 });
+                  } else {
+                    setLightboxZoom(1.85);
+                  }
+                }}
               />
             </div>
           </div>

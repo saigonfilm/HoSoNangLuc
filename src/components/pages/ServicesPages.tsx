@@ -261,19 +261,19 @@ export function Page06FilmProduction() {
 
         <div className="grid-4" style={{ gap: 10, marginTop: "auto" }}>
           <div className="photo-frame" style={{ height: 142 }}>
-            <img src="/assets/images/g4_26.jpg" alt="TVC Quảng cáo" />
+            <img src="/assets/images/g4_26.webp" alt="TVC Quảng cáo" />
             <div className="photo-caption">TVC Quảng cáo</div>
           </div>
           <div className="photo-frame" style={{ height: 142 }}>
-            <img src="/assets/images/g4_38.jpg" alt="Quảng cáo 3D VFX" />
+            <img src="/assets/images/g4_38.webp" alt="Quảng cáo 3D VFX" />
             <div className="photo-caption">Kỹ xảo 3D / VFX</div>
           </div>
           <div className="photo-frame" style={{ height: 142 }}>
-            <img src="/assets/images/g4_28.jpg" alt="Chương trình truyền hình" />
+            <img src="/assets/images/g4_28.webp" alt="Chương trình truyền hình" />
             <div className="photo-caption">Chương trình Truyền hình</div>
           </div>
           <div className="photo-frame" style={{ height: 142 }}>
-            <img src="/assets/images/g4_43.jpg" alt="Phim điện ảnh" />
+            <img src="/assets/images/g4_43.webp" alt="Phim điện ảnh" />
             <div className="photo-caption">Phim Điện Ảnh 4K</div>
           </div>
         </div>
@@ -382,7 +382,7 @@ export function Page07AdvertisingEvents() {
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <div className="photo-frame" style={{ height: 176 }}>
                 <img
-                  src="/assets/images/g4_27.jpg"
+                  src="/assets/images/g4_27.webp"
                   alt="Chiến dịch quảng cáo Vietlott"
                 />
                 <div className="photo-caption">
@@ -391,7 +391,7 @@ export function Page07AdvertisingEvents() {
               </div>
               <div className="photo-frame" style={{ height: 152 }}>
                 <img
-                  src="/assets/images/g4_31.jpg"
+                  src="/assets/images/g4_31.webp"
                   alt="Quay chụp quảng cáo sản phẩm"
                 />
                 <div className="photo-caption">
@@ -520,7 +520,7 @@ export function Page07AdvertisingEvents() {
           <div className="grid-3" style={{ gap: 10, flex: 1 }}>
             <div className="photo-frame" style={{ height: 175 }}>
               <img
-                src="/assets/images/g4_32.jpg"
+                src="/assets/images/g4_32.webp"
                 alt="Sự kiện sân khấu nghệ thuật"
               />
               <div className="photo-caption">
@@ -529,7 +529,7 @@ export function Page07AdvertisingEvents() {
             </div>
             <div className="photo-frame" style={{ height: 175 }}>
               <img
-                src="/assets/images/g4_33.jpg"
+                src="/assets/images/g4_33.webp"
                 alt="Chương trình nghệ thuật Festival"
               />
               <div className="photo-caption">
@@ -538,7 +538,7 @@ export function Page07AdvertisingEvents() {
             </div>
             <div className="photo-frame" style={{ height: 175 }}>
               <img
-                src="/assets/images/g2_18.jpg"
+                src="/assets/images/g2_18.webp"
                 alt="Livestream đa góc máy ca nhạc"
               />
               <div className="photo-caption">
@@ -871,7 +871,7 @@ export function Page08ConsultingResearch() {
         <div className="grid-2" style={{ gap: 12, marginTop: "auto" }}>
           <div className="photo-frame" style={{ height: 185 }}>
             <img
-              src="/assets/images/g4_34.jpg"
+              src="/assets/images/g4_34.webp"
               alt="Hội thảo Định vị Doanh nghiệp"
             />
             <div className="photo-caption">
@@ -880,7 +880,7 @@ export function Page08ConsultingResearch() {
           </div>
           <div className="photo-frame" style={{ height: 185 }}>
             <img
-              src="/assets/images/g1_04.jpg"
+              src="/assets/images/g1_04.webp"
               alt="Phỏng vấn khảo sát thực địa"
             />
             <div className="photo-caption">
@@ -1034,7 +1034,7 @@ export function Page09OohAndOcop() {
 
         <div className="photo-frame" style={{ height: 164, marginBottom: 16 }}>
           <img
-            src="/assets/images/g4_42.jpg"
+            src="/assets/images/g4_42.webp"
             alt="Hệ thống màn hình LED sân khấu Festival"
           />
           <div className="photo-caption">
@@ -1067,7 +1067,7 @@ export function Page09OohAndOcop() {
         <div className="grid-2" style={{ gap: 11, flex: 1 }}>
           <div className="photo-frame" style={{ height: 165 }}>
             <img
-              src="/assets/images/g4_22.jpg"
+              src="/assets/images/g4_22.webp"
               alt="Tỏi ngâm giấm đường Phượng Vĩ OCOP"
               style={{ objectPosition: "center 42%" }}
             />
@@ -1080,7 +1080,7 @@ export function Page09OohAndOcop() {
           </div>
           <div className="photo-frame" style={{ height: 165 }}>
             <img
-              src="/assets/images/g4_23.jpg"
+              src="/assets/images/g4_23.webp"
               alt="Bánh phồng tôm Cô Hai 3 OCOP"
               style={{ objectPosition: "center 38%" }}
             />
@@ -1093,7 +1093,7 @@ export function Page09OohAndOcop() {
           </div>
           <div className="photo-frame" style={{ height: 165 }}>
             <img
-              src="/assets/images/g4_24.jpg"
+              src="/assets/images/g4_24.webp"
               alt="Bánh phồng tôm Nguyên Trân"
               style={{ objectPosition: "center 42%" }}
             />
@@ -1106,7 +1106,7 @@ export function Page09OohAndOcop() {
           </div>
           <div className="photo-frame" style={{ height: 165 }}>
             <img
-              src="/assets/images/g4_25.jpg"
+              src="/assets/images/g4_25.webp"
               alt="Bánh Sữa Ba Xuyên"
               style={{ objectPosition: "center 42%" }}
             />

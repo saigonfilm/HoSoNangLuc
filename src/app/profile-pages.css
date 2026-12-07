@@ -29,6 +29,8 @@
   user-select: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: subpixel-antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
@@ -686,22 +688,34 @@
   color: #111317;
 }
 
+.profile-page .back-video-shell {
+  position: relative;
+  padding: 6px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 130, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(211, 28, 42, 0.45) 100%
+  );
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+
 .profile-page .back-video-frame {
   width: 100%;
-  height: 404px;
+  height: 368px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
-  border: 2px solid rgba(255, 215, 130, 0.34);
   background: #0B0D12;
   position: relative;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
 .profile-page .back-video-frame video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
 }
 
@@ -1170,25 +1184,147 @@
 
 /* ================= BACK COVER ================= */
 .profile-page.back-cover {
-  background: linear-gradient(155deg, #14161A 0%, #1F232B 55%, #6F0D16 100%);
+  background: linear-gradient(155deg, #101218 0%, #191D26 52%, #590B13 100%);
   color: #fff;
+  overflow: hidden;
+}
+
+.profile-page .back-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.14;
+  filter: saturate(0.85) contrast(1.06);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.profile-page .back-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(211, 28, 42, 0.24) 0%, transparent 52%),
+    radial-gradient(circle at 86% 84%, rgba(255, 215, 130, 0.12) 0%, transparent 44%),
+    linear-gradient(180deg, rgba(14, 16, 22, 0.72) 0%, rgba(16, 18, 25, 0.62) 48%, rgba(56, 7, 13, 0.88) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.profile-page .back-geo-accent {
+  position: absolute;
+  right: -76px;
+  top: -54px;
+  width: 240px;
+  height: 240px;
+  border-radius: 30px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(255, 215, 130, 0.14);
+  background: linear-gradient(135deg, rgba(211, 28, 42, 0.18), transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.profile-page .back-filmstrip-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.24);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 12px,
+    rgba(255, 255, 255, 0.14) 12px,
+    rgba(255, 255, 255, 0.14) 22px
+  );
+  background-size: 7px 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .profile-page .back-inner {
   height: 100%;
-  padding: 28px 40px 26px 48px;
+  padding: 24px 40px 22px 46px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 10px;
   position: relative;
-  z-index: 2;
+  z-index: 3;
+}
+
+.profile-page .back-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 215, 130, 0.22);
+  border-radius: 10px;
+  padding: 10px 8px;
+}
+
+.profile-page .back-metric-item {
+  text-align: center;
+  padding: 0 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.profile-page .back-metric-item:last-child {
+  border-right: none;
+}
+
+.profile-page .back-metric-num {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: #FFD782;
+  letter-spacing: 0.4px;
+  line-height: 1.15;
+}
+
+.profile-page .back-metric-lbl {
+  font-size: 9.8px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 2px;
+}
+
+.profile-page .back-services-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.profile-page .back-service-pill {
+  font-size: 10.3px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 6px 10px;
+  text-align: center;
+  letter-spacing: 0.15px;
+}
+
+.profile-page .back-contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 144px;
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 8px;
 }
 
 .profile-page .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 11px;
-  margin-top: 12px;
+  gap: 9px;
+  margin-top: 0;
 }
 
 .profile-page .contact-card {
@@ -1196,23 +1332,62 @@
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-left: 3.5px solid var(--red);
   border-radius: 8px;
-  padding: 12px 15px;
+  padding: 10px 12px;
 }
 
 .profile-page .contact-lbl {
-  font-size: 9.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.2px;
   font-weight: 700;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
   color: #FFD782;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .profile-page .contact-val {
-  font-size: 14px;
+  font-size: 12.6px;
   font-weight: 700;
   color: #fff;
-  line-height: 1.4;
+  line-height: 1.38;
+}
+
+.profile-page .back-qr-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 9px 9px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid rgba(255, 215, 130, 0.65);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.profile-page .back-qr-card img {
+  width: 112px;
+  height: 112px;
+  display: block;
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+
+.profile-page .back-qr-title {
+  font-size: 9.2px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  color: #D31C2A;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+.profile-page .back-qr-url {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #14161A;
 }
 
 .profile-page .contact-val a {

@@ -32,7 +32,7 @@ export function SaigonFilmLogo({
       aria-label="SAI GON FILM PRODUCTIONS"
     >
       <img
-        src="/assets/saigonfilm_emblem.png"
+        src="/assets/saigonfilm_emblem.webp"
         alt="SAI GON FILM"
         style={{
           height,

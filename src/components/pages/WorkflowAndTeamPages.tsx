@@ -281,7 +281,7 @@ export function Page10WorkflowTvcDoc() {
         <div className="grid-2" style={{ gap: 12, marginTop: "auto" }}>
           <div className="photo-frame" style={{ height: 190 }}>
             <img
-              src="/assets/images/g1_02.jpg"
+              src="/assets/images/g1_02.webp"
               alt="Ghi hình tiền kỳ hiện trường"
             />
             <div className="photo-caption">
@@ -289,7 +289,7 @@ export function Page10WorkflowTvcDoc() {
             </div>
           </div>
           <div className="photo-frame" style={{ height: 190 }}>
-            <img src="/assets/images/g2_15.jpg" alt="Dựng phim hậu kỳ" />
+            <img src="/assets/images/g2_15.webp" alt="Dựng phim hậu kỳ" />
             <div className="photo-caption">
               Hậu kỳ: Dựng phim đa lớp, chỉnh màu &amp; xử lý âm thanh chuẩn
               phát sóng
@@ -439,14 +439,14 @@ export function Page11WorkflowReportage() {
 
         <div className="grid-3" style={{ gap: 10, flex: 1 }}>
           <div className="photo-frame" style={{ height: 175 }}>
-            <img src="/assets/images/g1_01.jpg" alt="Quay phóng sự đêm" />
+            <img src="/assets/images/g1_01.webp" alt="Quay phóng sự đêm" />
             <div className="photo-caption">
               Ghi hình phóng sự thực tế hiện trường đêm
             </div>
           </div>
           <div className="photo-frame" style={{ height: 175 }}>
             <img
-              src="/assets/images/g1_03.jpg"
+              src="/assets/images/g1_03.webp"
               alt="Tác nghiệp phóng sự thương mại"
             />
             <div className="photo-caption">
@@ -455,7 +455,7 @@ export function Page11WorkflowReportage() {
           </div>
           <div className="photo-frame" style={{ height: 175 }}>
             <img
-              src="/assets/images/g1_06.jpg"
+              src="/assets/images/g1_06.webp"
               alt="Setup ánh sáng hiện trường"
             />
             <div className="photo-caption">
@@ -463,14 +463,14 @@ export function Page11WorkflowReportage() {
             </div>
           </div>
           <div className="photo-frame" style={{ height: 175 }}>
-            <img src="/assets/images/g3_20.jpg" alt="Ghi hình gimbal Ronin" />
+            <img src="/assets/images/g3_20.webp" alt="Ghi hình gimbal Ronin" />
             <div className="photo-caption">
               Ghi hình chuyển động mượt mà với Gimbal
             </div>
           </div>
           <div className="photo-frame" style={{ height: 175 }}>
             <img
-              src="/assets/images/g1_05.jpg"
+              src="/assets/images/g1_05.webp"
               alt="Đoàn quay phóng sự đêm"
               style={{ objectPosition: "center 35%" }}
             />
@@ -480,7 +480,7 @@ export function Page11WorkflowReportage() {
           </div>
           <div className="photo-frame" style={{ height: 175 }}>
             <img
-              src="/assets/images/g1_09.jpg"
+              src="/assets/images/g1_09.webp"
               alt="Ghi hình phóng sự nông nghiệp"
               style={{ objectPosition: "center 45%" }}
             />
@@ -725,7 +725,7 @@ export function Page12TeamAndOrg() {
         <div className="grid-3" style={{ gap: 10, marginTop: "auto" }}>
           <div className="photo-frame" style={{ height: 165 }}>
             <img
-              src="/assets/images/g4_36.jpg"
+              src="/assets/images/g4_36.webp"
               alt="Ekip đạo diễn quay phim"
             />
             <div className="photo-caption">
@@ -734,7 +734,7 @@ export function Page12TeamAndOrg() {
           </div>
           <div className="photo-frame" style={{ height: 165 }}>
             <img
-              src="/assets/images/g1_12.jpg"
+              src="/assets/images/g1_12.webp"
               alt="Đội ngũ kỹ thuật truyền hình"
             />
             <div className="photo-caption">
@@ -743,7 +743,7 @@ export function Page12TeamAndOrg() {
           </div>
           <div className="photo-frame" style={{ height: 165 }}>
             <img
-              src="/assets/images/g1_07.jpg"
+              src="/assets/images/g1_07.webp"
               alt="Tác nghiệp phóng sự"
               style={{ objectPosition: "center 35%" }}
             />
@@ -756,7 +756,7 @@ export function Page12TeamAndOrg() {
         <span className="page-footer-brand">
           SAI GON FILM PRODUCTIONS &bull; HỒ SƠ NĂNG LỰC
         </span>
-        <span className="page-num-badge">12</span>
+        <span className="page-num-badge">10</span>
       </div>
     </section>
   );
@@ -862,7 +862,7 @@ export function Page13Equipment() {
         <div className="grid-3" style={{ gap: 12, marginBottom: 16 }}>
           <div className="photo-frame" style={{ height: 224 }}>
             <img
-              src="/assets/images/g1_13.jpg"
+              src="/assets/images/g1_13.webp"
               alt="Bàn điều khiển phát sóng hội trường"
             />
             <div className="photo-caption">
@@ -871,7 +871,7 @@ export function Page13Equipment() {
           </div>
           <div className="photo-frame" style={{ height: 224 }}>
             <img
-              src="/assets/images/g1_14.jpg"
+              src="/assets/images/g1_14.webp"
               alt="Hệ thống bàn trộn lưu động ngoài trời"
             />
             <div className="photo-caption">
@@ -880,7 +880,7 @@ export function Page13Equipment() {
           </div>
           <div className="photo-frame" style={{ height: 224 }}>
             <img
-              src="/assets/images/g2_16.jpg"
+              src="/assets/images/g2_16.webp"
               alt="Trạm livestream sự kiện đêm"
             />
             <div className="photo-caption">
@@ -889,7 +889,7 @@ export function Page13Equipment() {
           </div>
           <div className="photo-frame" style={{ height: 224 }}>
             <img
-              src="/assets/images/g2_17.jpg"
+              src="/assets/images/g2_17.webp"
               alt="Monitor SWIT 4 góc quay"
             />
             <div className="photo-caption">
@@ -897,14 +897,14 @@ export function Page13Equipment() {
             </div>
           </div>
           <div className="photo-frame" style={{ height: 224 }}>
-            <img src="/assets/images/g3_21.jpg" alt="Bàn switcher hội nghị" />
+            <img src="/assets/images/g3_21.webp" alt="Bàn switcher hội nghị" />
             <div className="photo-caption">
               Hệ thống trộn hình hội nghị – lễ kỷ niệm
             </div>
           </div>
           <div className="photo-frame" style={{ height: 224 }}>
             <img
-              src="/assets/images/g2_15.jpg"
+              src="/assets/images/g2_15.webp"
               alt="Dựng phim hậu kỳ chuyên sâu"
             />
             <div className="photo-caption">
@@ -990,7 +990,7 @@ export function Page13Equipment() {
         <span className="page-footer-brand">
           SAI GON FILM PRODUCTIONS &bull; HỒ SƠ NĂNG LỰC
         </span>
-        <span className="page-num-badge">13</span>
+        <span className="page-num-badge">11</span>
       </div>
     </section>
   );

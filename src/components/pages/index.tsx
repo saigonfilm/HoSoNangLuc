@@ -14,12 +14,7 @@ import {
   Page08ConsultingResearch,
   Page09OohAndOcop,
 } from "./ServicesPages";
-import {
-  Page10WorkflowTvcDoc,
-  Page11WorkflowReportage,
-  Page12TeamAndOrg,
-  Page13Equipment,
-} from "./WorkflowAndTeamPages";
+import { Page12TeamAndOrg, Page13Equipment } from "./WorkflowAndTeamPages";
 import {
   Page14TvPrograms,
   Page15Portfolio,
@@ -35,7 +30,7 @@ export interface RenderPageOptions {
   isSinglePage?: boolean;
 }
 
-export const TOTAL_PAGES = 18;
+export const TOTAL_PAGES = 16;
 
 export function renderProfilePage(
   index: number,
@@ -69,22 +64,18 @@ export function renderProfilePage(
     case 8:
       return <Page09OohAndOcop />;
     case 9:
-      return <Page10WorkflowTvcDoc />;
-    case 10:
-      return <Page11WorkflowReportage />;
-    case 11:
       return <Page12TeamAndOrg />;
-    case 12:
+    case 10:
       return <Page13Equipment />;
-    case 13:
+    case 11:
       return <Page14TvPrograms />;
-    case 14:
+    case 12:
       return <Page15Portfolio />;
-    case 15:
+    case 13:
       return <Page16Partners />;
-    case 16:
+    case 14:
       return <Page17LegalProfile />;
-    case 17:
+    case 15:
       return (
         <Page18BackCover
           isStaticPreview={opts.isStaticPreview}

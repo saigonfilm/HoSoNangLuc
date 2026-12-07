@@ -7,7 +7,7 @@ export function Page03OpenLetter() {
       <div className="spread-bg-wrap" aria-hidden="true">
         <img
           className="spread-bg-img spread-bg-right"
-          src="/assets/images/landmark81-spread.jpg"
+          src="/assets/images/landmark81-spread.webp"
           alt=""
         />
         <div className="spread-bg-veil" />
@@ -107,7 +107,7 @@ export function Page04About() {
       <div className="spread-bg-wrap" aria-hidden="true">
         <img
           className="spread-bg-img spread-bg-left"
-          src="/assets/images/landmark81-spread.jpg"
+          src="/assets/images/landmark81-spread.webp"
           alt=""
         />
         <div className="spread-bg-veil" />
@@ -339,7 +339,7 @@ export function PageBusinessLicense() {
             }}
           >
             <img
-              src="/assets/images/gpkd-sgf.jpg"
+              src="/assets/images/gpkd-sgf.webp"
               alt="Giấy chứng nhận Đăng ký Doanh nghiệp — Công ty CP Công nghệ Truyền hình Sài Gòn Phim (MST: 0313667659)"
               style={{
                 width: "100%",
@@ -496,11 +496,12 @@ export function Page05VisionMission() {
 
             <div className="photo-frame" style={{ height: 226 }}>
               <img
-                src="/assets/images/g4_30.jpg"
-                alt="Tầm nhìn dẫn đầu giải pháp truyền thông 4K"
+                src="/assets/images/vision-studio.webp"
+                alt="Sản xuất chương trình truyền hình tại trường quay Sài Gòn Phim"
+                style={{ objectPosition: "center center" }}
               />
               <div className="photo-caption">
-                Tiên phong công nghệ hình ảnh &amp; truyền thông chuẩn 4K
+                Sản xuất chương trình truyền hình &amp; giải pháp truyền thông chuẩn 4K
               </div>
             </div>
           </div>
@@ -518,7 +519,7 @@ export function Page05VisionMission() {
           >
             <div className="photo-frame" style={{ height: 226 }}>
               <img
-                src="/assets/images/g1_13.jpg"
+                src="/assets/images/g1_13.webp"
                 alt="Sứ mệnh đồng hành và ghi dấu ấn thương hiệu"
               />
               <div className="photo-caption">
@@ -668,9 +669,9 @@ export function Page05VisionMission() {
 
             <div className="photo-frame" style={{ height: 226 }}>
               <img
-                src="/assets/images/g1_08.jpg"
-                alt="Tận tâm và chuẩn xác trong từng khung hình"
-                style={{ objectPosition: "center 30%" }}
+                src="/assets/images/vision-field.webp"
+                alt="Ê-kíp tác nghiệp ghi hình thực tế tại hiện trường"
+                style={{ objectPosition: "center 45%" }}
               />
               <div className="photo-caption">
                 Tận tâm, sáng tạo và chuẩn xác trong từng công đoạn sản xuất
