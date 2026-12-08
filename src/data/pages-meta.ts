@@ -178,7 +178,7 @@ export const TOC_CHAPTERS: TocChapter[] = [
   {
     num: "07",
     name: "Năng Lực Máy Móc, Thiết Bị & Hậu Kỳ",
-    desc: "Hệ thống máy quay, bàn trộn Multi-Cam, Livestream & Truyền hình nội bộ",
+    desc: "Hệ thống máy quay, bàn trộn Multi-Cam, Livestream & Phòng dựng hậu kỳ",
     pageLabel: "11",
     targetIndex: 10,
   },

@@ -579,7 +579,7 @@ export function Page08ConsultingResearch() {
             fontWeight: 800,
             color: "var(--noir)",
             textTransform: "uppercase",
-            marginBottom: 10,
+            marginBottom: 12,
             borderLeft: "4px solid var(--red)",
             paddingLeft: 10,
           }}
@@ -587,7 +587,7 @@ export function Page08ConsultingResearch() {
           04. DỊCH VỤ TƯ VẤN CHIẾN LƯỢC KINH DOANH &amp; TRUYỀN THÔNG
         </div>
 
-        <div className="grid-2" style={{ gap: 14, marginBottom: 14 }}>
+        <div className="grid-2" style={{ gap: 16, marginBottom: 24 }}>
           <div
             className="card-white"
             style={{ borderTop: "3px solid var(--red)" }}
@@ -681,122 +681,12 @@ export function Page08ConsultingResearch() {
         </div>
 
         <div
-          className="card"
-          style={{ padding: "12px 16px", marginBottom: 18 }}
-        >
-          <div
-            style={{
-              fontSize: 10.5,
-              fontWeight: 800,
-              color: "var(--charcoal)",
-              textTransform: "uppercase",
-              letterSpacing: 0.8,
-              marginBottom: 10,
-              textAlign: "center",
-            }}
-          >
-            Chu Trình Hoạch Định &amp; Tối Ưu Kế Hoạch Truyền Thông Khép Kín
-          </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 6,
-            }}
-          >
-            <div
-              style={{
-                background: "var(--red)",
-                color: "#fff",
-                padding: "8px 10px",
-                borderRadius: 6,
-                fontSize: 10.2,
-                fontWeight: 800,
-                textAlign: "center",
-                width: 112,
-              }}
-            >
-              Thông tin Marketing đầu vào
-            </div>
-            <div style={{ color: "var(--red)", fontWeight: 900, fontSize: 14 }}>
-              &rarr;
-            </div>
-            <div
-              style={{
-                background: "#fff",
-                border: "1.5px solid var(--noir)",
-                padding: "8px 8px",
-                borderRadius: 6,
-                fontSize: 10.2,
-                fontWeight: 700,
-                textAlign: "center",
-                flex: 1,
-              }}
-            >
-              1. Chiến lược truyền thông
-            </div>
-            <div style={{ color: "var(--red)", fontWeight: 900, fontSize: 14 }}>
-              &rarr;
-            </div>
-            <div
-              style={{
-                background: "#fff",
-                border: "1.5px solid var(--noir)",
-                padding: "8px 8px",
-                borderRadius: 6,
-                fontSize: 10.2,
-                fontWeight: 700,
-                textAlign: "center",
-                flex: 1,
-              }}
-            >
-              2. Lập kế hoạch truyền thông
-            </div>
-            <div style={{ color: "var(--red)", fontWeight: 900, fontSize: 14 }}>
-              &rarr;
-            </div>
-            <div
-              style={{
-                background: "#fff",
-                border: "1.5px solid var(--noir)",
-                padding: "8px 8px",
-                borderRadius: 6,
-                fontSize: 10.2,
-                fontWeight: 700,
-                textAlign: "center",
-                flex: 1,
-              }}
-            >
-              3. Mua bán truyền thông
-            </div>
-            <div style={{ color: "var(--red)", fontWeight: 900, fontSize: 14 }}>
-              &rarr;
-            </div>
-            <div
-              style={{
-                background: "#fff",
-                border: "1.5px solid var(--noir)",
-                padding: "8px 8px",
-                borderRadius: 6,
-                fontSize: 10.2,
-                fontWeight: 700,
-                textAlign: "center",
-                flex: 1,
-              }}
-            >
-              4. Theo dõi &amp; Mục tiêu TT
-            </div>
-          </div>
-        </div>
-
-        <div
           style={{
             fontSize: 13.5,
             fontWeight: 800,
             color: "var(--noir)",
             textTransform: "uppercase",
-            marginBottom: 10,
+            marginBottom: 12,
             borderLeft: "4px solid var(--red)",
             paddingLeft: 10,
           }}
@@ -806,7 +696,7 @@ export function Page08ConsultingResearch() {
 
         <div
           className="card-accent"
-          style={{ marginBottom: 12, padding: "10px 14px" }}
+          style={{ marginBottom: 16, padding: "12px 15px" }}
         >
           <strong style={{ color: "var(--red-dark)" }}>Mục tiêu:</strong> Thiết
           kế và thực hiện nghiên cứu thị trường nhằm thấu hiểu sâu sắc về sản
@@ -814,7 +704,7 @@ export function Page08ConsultingResearch() {
           có tính ứng dụng thực tiễn cao cho việc ra quyết định kinh doanh.
         </div>
 
-        <div className="grid-3" style={{ gap: 11, marginBottom: 14 }}>
+        <div className="grid-3" style={{ gap: 13, marginBottom: 18 }}>
           <div className="card-white">
             <div
               style={{
@@ -868,8 +758,8 @@ export function Page08ConsultingResearch() {
           </div>
         </div>
 
-        <div className="grid-2" style={{ gap: 12, marginTop: "auto" }}>
-          <div className="photo-frame" style={{ height: 185 }}>
+        <div className="grid-2" style={{ gap: 14, marginTop: "auto" }}>
+          <div className="photo-frame" style={{ height: 225 }}>
             <img
               src="/assets/images/g4_34.webp"
               alt="Hội thảo Định vị Doanh nghiệp"
@@ -878,7 +768,7 @@ export function Page08ConsultingResearch() {
               Hội thảo “Định vị Doanh nghiệp trong Chuỗi cung ứng Toàn cầu”
             </div>
           </div>
-          <div className="photo-frame" style={{ height: 185 }}>
+          <div className="photo-frame" style={{ height: 225 }}>
             <img
               src="/assets/images/g1_04.webp"
               alt="Phỏng vấn khảo sát thực địa"
@@ -914,7 +804,7 @@ export function Page09OohAndOcop() {
           <SaigonFilmLogo height={36} />
         </div>
 
-        <div className="sec-head" style={{ marginBottom: 14 }}>
+        <div className="sec-head" style={{ marginBottom: 12 }}>
           <h2 className="sec-title">
             THI CÔNG <span>PANO, BẢNG HIỆU, LED</span> &amp; HÌNH ẢNH THƯƠNG MẠI
           </h2>
@@ -934,7 +824,7 @@ export function Page09OohAndOcop() {
           06. TƯ VẤN, SẢN XUẤT &amp; LẮP ĐẶT QUẢNG CÁO NGOÀI TRỜI (OOH)
         </div>
 
-        <div className="grid-3" style={{ gap: 12, marginBottom: 16 }}>
+        <div className="grid-3" style={{ gap: 12, marginBottom: 12 }}>
           <div className="card-dark" style={{ padding: 15 }}>
             <div
               style={{
@@ -1032,14 +922,32 @@ export function Page09OohAndOcop() {
           </div>
         </div>
 
-        <div className="photo-frame" style={{ height: 164, marginBottom: 16 }}>
-          <img
-            src="/assets/images/g4_42.webp"
-            alt="Hệ thống màn hình LED sân khấu Festival"
-          />
-          <div className="photo-caption">
-            Triển khai hệ thống Màn hình LED sân khấu &amp; Livestream sự kiện
-            văn hóa – thương mại
+        <div className="grid-2" style={{ gap: 11, marginBottom: 14 }}>
+          <div className="photo-frame" style={{ height: 192 }}>
+            <img
+              src="/assets/images/g4_42.webp"
+              alt="Hệ thống màn hình LED sân khấu Festival Huế"
+              style={{ objectFit: "cover", objectPosition: "center center" }}
+            />
+            <div
+              className="photo-caption"
+              style={{ padding: "12px 10px 6px" }}
+            >
+              Hệ thống Màn hình LED sân khấu ngoài trời — Festival Huế
+            </div>
+          </div>
+          <div className="photo-frame" style={{ height: 192 }}>
+            <img
+              src="/assets/images/le-khoi-cong-thpt-thu-duc.webp"
+              alt="Thi công backdrop, pano và sân khấu Lễ Khởi Công Trường THPT Thủ Đức"
+              style={{ objectFit: "cover", objectPosition: "center 58%" }}
+            />
+            <div
+              className="photo-caption"
+              style={{ padding: "12px 10px 6px" }}
+            >
+              Thi công Backdrop, Pano &amp; Sân khấu Lễ Khởi Công THPT Thủ Đức
+            </div>
           </div>
         </div>
 
@@ -1057,15 +965,15 @@ export function Page09OohAndOcop() {
           SẢN XUẤT HÌNH ẢNH QUẢNG BÁ SẢN PHẨM DOANH NGHIỆP &amp; OCOP
         </div>
         <p
-          style={{ fontSize: 11.5, color: "var(--muted)", marginBottom: 10 }}
+          style={{ fontSize: 11.5, color: "var(--muted)", marginBottom: 8 }}
         >
           Đồng hành cùng các thương hiệu thực phẩm, đặc sản vùng miền và sản
           phẩm đạt chuẩn OCOP trong khâu dàn dựng studio, quay TVC sản phẩm và
           thiết kế hình ảnh quảng bá đa kênh:
         </p>
 
-        <div className="grid-2" style={{ gap: 11, flex: 1 }}>
-          <div className="photo-frame" style={{ height: 165 }}>
+        <div className="grid-2" style={{ gap: 10, flex: 1 }}>
+          <div className="photo-frame" style={{ height: 160 }}>
             <img
               src="/assets/images/g4_22.webp"
               alt="Tỏi ngâm giấm đường Phượng Vĩ OCOP"
@@ -1078,7 +986,7 @@ export function Page09OohAndOcop() {
               Tỏi ngâm giấm đường Phượng Vĩ (OCOP Sóc Trăng)
             </div>
           </div>
-          <div className="photo-frame" style={{ height: 165 }}>
+          <div className="photo-frame" style={{ height: 160 }}>
             <img
               src="/assets/images/g4_23.webp"
               alt="Bánh phồng tôm Cô Hai 3 OCOP"
@@ -1091,7 +999,7 @@ export function Page09OohAndOcop() {
               Bánh phồng tôm Cô Hai 3 (Sản phẩm OCOP)
             </div>
           </div>
-          <div className="photo-frame" style={{ height: 165 }}>
+          <div className="photo-frame" style={{ height: 160 }}>
             <img
               src="/assets/images/g4_24.webp"
               alt="Bánh phồng tôm Nguyên Trân"
@@ -1104,7 +1012,7 @@ export function Page09OohAndOcop() {
               Bánh phồng tôm Nguyên Trân — Hình ảnh thương mại
             </div>
           </div>
-          <div className="photo-frame" style={{ height: 165 }}>
+          <div className="photo-frame" style={{ height: 160 }}>
             <img
               src="/assets/images/g4_25.webp"
               alt="Bánh Sữa Ba Xuyên"

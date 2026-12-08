@@ -27,11 +27,11 @@ export function Page14TvPrograms() {
           </p>
         </div>
 
-        <table className="data-table" style={{ marginBottom: 16 }}>
+        <table className="data-table" style={{ marginBottom: 18 }}>
           <thead>
             <tr>
-              <th style={{ width: "28%" }}>Chuyên Đề</th>
-              <th style={{ width: "10%" }}>Kênh</th>
+              <th style={{ width: "25%" }}>Chuyên Đề</th>
+              <th style={{ width: "13%" }}>Kênh</th>
               <th style={{ width: "17%" }}>Giờ Phát</th>
               <th style={{ width: "11%" }}>Thời Lượng</th>
               <th style={{ width: "34%" }}>Nội Dung &amp; Ghi Chú</th>
@@ -43,7 +43,17 @@ export function Page14TvPrograms() {
                 <strong>Doanh Nhân Việt Nam</strong>
               </td>
               <td>
-                <span className="channel-tag">VTV1</span>
+                <img
+                  src="/assets/vtv1-logo.png"
+                  alt="VTV1"
+                  style={{
+                    height: 19,
+                    width: "auto",
+                    maxWidth: "100%",
+                    display: "block",
+                    objectFit: "contain",
+                  }}
+                />
               </td>
               <td>
                 21h45 Thứ 3
@@ -65,7 +75,17 @@ export function Page14TvPrograms() {
                 <em>Tạp Chí Khoa Học Nông Nghiệp</em>
               </td>
               <td>
-                <span className="channel-tag vtv2">VTV2</span>
+                <img
+                  src="/assets/vtv2-logo.png"
+                  alt="VTV2"
+                  style={{
+                    height: 19,
+                    width: "auto",
+                    maxWidth: "100%",
+                    display: "block",
+                    objectFit: "contain",
+                  }}
+                />
               </td>
               <td>
                 18h T3 &bull; 11h T4
@@ -85,7 +105,17 @@ export function Page14TvPrograms() {
                 <strong>Cùng Bạn Đến Trường</strong>
               </td>
               <td>
-                <span className="channel-tag htv">HTV9</span>
+                <img
+                  src="/assets/htv9-logo.png?v=2"
+                  alt="HTV9"
+                  style={{
+                    height: 17,
+                    width: "auto",
+                    maxWidth: "100%",
+                    display: "block",
+                    objectFit: "contain",
+                  }}
+                />
               </td>
               <td>20h50</td>
               <td>
@@ -101,7 +131,17 @@ export function Page14TvPrograms() {
                 <strong>Vì Tuổi Thơ</strong>
               </td>
               <td>
-                <span className="channel-tag htv">HTV9</span>
+                <img
+                  src="/assets/htv9-logo.png?v=2"
+                  alt="HTV9"
+                  style={{
+                    height: 17,
+                    width: "auto",
+                    maxWidth: "100%",
+                    display: "block",
+                    objectFit: "contain",
+                  }}
+                />
               </td>
               <td>20h30 Thứ 4</td>
               <td>
@@ -117,7 +157,16 @@ export function Page14TvPrograms() {
                 <strong>Ngày Khởi Nghiệp</strong>
               </td>
               <td>
-                <span className="channel-tag vtv9">VTV9</span>
+                <img
+                  src="/assets/vtv9-logo.png"
+                  alt="VTV9"
+                  style={{
+                    height: 19,
+                    width: "auto",
+                    display: "block",
+                    objectFit: "contain",
+                  }}
+                />
               </td>
               <td>20h50 Thứ 6</td>
               <td>
@@ -132,7 +181,16 @@ export function Page14TvPrograms() {
                 <strong>Cẩm Nang Ôtô</strong>
               </td>
               <td>
-                <span className="channel-tag vtv9">VTV9</span>
+                <img
+                  src="/assets/vtv9-logo.png"
+                  alt="VTV9"
+                  style={{
+                    height: 19,
+                    width: "auto",
+                    display: "block",
+                    objectFit: "contain",
+                  }}
+                />
               </td>
               <td>
                 21h00 Thứ 6
@@ -152,7 +210,16 @@ export function Page14TvPrograms() {
                 <strong>Cẩm Nang Sức Khỏe</strong>
               </td>
               <td>
-                <span className="channel-tag vtv9">VTV9</span>
+                <img
+                  src="/assets/vtv9-logo.png"
+                  alt="VTV9"
+                  style={{
+                    height: 19,
+                    width: "auto",
+                    display: "block",
+                    objectFit: "contain",
+                  }}
+                />
               </td>
               <td>
                 21h00 Thứ 2
@@ -167,20 +234,50 @@ export function Page14TvPrograms() {
                 sĩ.
               </td>
             </tr>
+            <tr>
+              <td>
+                <strong>Nông Dân Số</strong>
+              </td>
+              <td>
+                <img
+                  src="/assets/vtv10-logo.png"
+                  alt="VTV10"
+                  style={{
+                    height: 19,
+                    width: "auto",
+                    display: "block",
+                    objectFit: "contain",
+                  }}
+                />
+              </td>
+              <td>
+                6h15 – 6h30
+                <br />
+                sáng Chủ Nhật hàng tuần
+              </td>
+              <td>
+                <strong>15 phút</strong>
+              </td>
+              <td>
+                Chương trình kết nối chuyên gia và nhà vườn nhằm lan tỏa các mô
+                hình nông nghiệp công nghệ cao, giải đáp tận gốc bài toán kỹ
+                thuật – đầu ra và nâng tầm giá trị nông sản Việt.
+              </td>
+            </tr>
           </tbody>
         </table>
 
         <div
           className="card"
-          style={{ padding: "13px 15px", marginBottom: 14 }}
+          style={{ padding: "16px 20px", marginTop: "auto" }}
         >
           <div
             style={{
-              fontSize: 12,
+              fontSize: 12.2,
               fontWeight: 800,
               color: "var(--noir)",
               textTransform: "uppercase",
-              marginBottom: 9,
+              marginBottom: 11,
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -189,7 +286,7 @@ export function Page14TvPrograms() {
             <span>
               Mạng lưới Book Quảng Cáo trên Sóng Truyền Hình &amp; Báo Chí
             </span>
-            <span style={{ color: "var(--red)", fontSize: 10.5 }}>
+            <span style={{ color: "var(--red)", fontSize: 11 }}>
               Phủ sóng toàn quốc
             </span>
           </div>
@@ -197,7 +294,7 @@ export function Page14TvPrograms() {
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(5, 1fr)",
-              gap: 7,
+              gap: 8,
             }}
           >
             <div className="station-chip">VTV</div>
@@ -215,28 +312,6 @@ export function Page14TvPrograms() {
             <div className="station-chip">Đài Long An</div>
             <div className="station-chip" style={{ gridColumn: "span 2" }}>
               Báo Doanh nghiệp Việt Nam
-            </div>
-          </div>
-        </div>
-
-        <div className="grid-2" style={{ gap: 12, marginTop: "auto" }}>
-          <div className="photo-frame" style={{ height: 175 }}>
-            <img
-              src="/assets/images/g4_40.webp"
-              alt="Chương trình Tư vấn Sức khỏe BV ĐH Y Dược & Pfizer"
-            />
-            <div className="photo-caption">
-              Chương trình Tư vấn Sức khỏe — BV Đại học Y Dược TP.HCM &amp;
-              Pfizer
-            </div>
-          </div>
-          <div className="photo-frame" style={{ height: 175 }}>
-            <img
-              src="/assets/images/g4_28.webp"
-              alt="Talkshow Truyền hình chuyên đề"
-            />
-            <div className="photo-caption">
-              Ghi hình Talkshow &amp; Chương trình Truyền hình tại trường quay
             </div>
           </div>
         </div>
@@ -623,7 +698,15 @@ export function Page16Partners() {
 
 export function Page17LegalProfile() {
   return (
-    <section className="profile-page" id="page-17">
+    <section className="profile-page has-metro-bg" id="page-17">
+      <div className="spread-bg-wrap" aria-hidden="true">
+        <img
+          className="spread-bg-img metro-bg-img"
+          src="/assets/images/g4_30.webp"
+          alt=""
+        />
+        <div className="metro-bg-veil" />
+      </div>
       <div className="film-strip-v" />
       <div className="page-inner">
         <div className="top-bar">
@@ -639,32 +722,18 @@ export function Page17LegalProfile() {
         <div
           style={{
             position: "relative",
+            zIndex: 2,
             borderRadius: 14,
             overflow: "hidden",
             background:
-              "linear-gradient(145deg, #101218 0%, #1B1F29 52%, #680E17 100%)",
+              "linear-gradient(145deg, rgba(16, 18, 24, 0.9) 0%, rgba(27, 31, 41, 0.88) 52%, rgba(104, 14, 23, 0.88) 100%)",
             color: "#FFFFFF",
             padding: "20px 24px",
             marginBottom: 18,
-            border: "1px solid rgba(255, 215, 130, 0.28)",
-            boxShadow: "0 12px 28px rgba(15, 20, 30, 0.16)",
+            border: "1px solid rgba(255, 215, 130, 0.32)",
+            boxShadow: "0 14px 32px rgba(15, 20, 30, 0.24)",
           }}
         >
-          <img
-            src="/assets/images/landmark81-spread.webp"
-            alt=""
-            aria-hidden="true"
-            className="cover-bg-photo"
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              opacity: 0.14,
-              pointerEvents: "none",
-            }}
-          />
           <div
             style={{
               position: "relative",
@@ -732,81 +801,44 @@ export function Page17LegalProfile() {
           </div>
         </div>
 
-        <div className="sec-head" style={{ marginBottom: 12 }}>
-          <h2 className="sec-title">
-            THÔNG TIN <span>PHÁP LÝ</span> &amp; LIÊN HỆ
-          </h2>
-          <p className="sec-subtitle">
-            Thông tin pháp nhân minh bạch và kênh liên hệ chính thức của Công ty
-            Cổ phần Công nghệ Truyền hình Sài Gòn Phim.
-          </p>
-        </div>
+        <div className="metro-legal-floating">
+          <div className="sec-head" style={{ marginBottom: 4 }}>
+            <h2 className="sec-title">
+              THÔNG TIN <span>PHÁP LÝ</span> &amp; LIÊN HỆ
+            </h2>
+            <p className="sec-subtitle">
+              Thông tin pháp nhân minh bạch và kênh liên hệ chính thức của Công
+              ty Cổ phần Công nghệ Truyền hình Sài Gòn Phim.
+            </p>
+          </div>
 
-        <div
-          style={{
-            border: "1px solid var(--line)",
-            borderRadius: 10,
-            overflow: "hidden",
-            marginBottom: 18,
-          }}
-        >
-          <table className="legal-table">
-            <tbody>
-              <tr>
-                <th>Tên doanh nghiệp</th>
-                <td>
-                  <strong>
-                    CÔNG TY CỔ PHẦN CÔNG NGHỆ TRUYỀN HÌNH SÀI GÒN PHIM
-                  </strong>
-                </td>
-              </tr>
-              <tr>
-                <th>Tên người đại diện</th>
-                <td>
-                  <strong>Nguyễn Văn Chung</strong> — Tổng Giám đốc
-                </td>
-              </tr>
-              <tr>
-                <th>Trụ sở chính</th>
-                <td>
-                  1/5E1 Ngô Tất Tố, Phường Thạnh Mỹ Tây, TP. Hồ Chí Minh
-                </td>
-              </tr>
-              <tr>
-                <th>Điện thoại &amp; Hotline</th>
-                <td>
-                  (028) 6684 9986 &nbsp;&bull;&nbsp; Hotline:{" "}
-                  <strong>0918.995.991</strong>
-                </td>
-              </tr>
-              <tr>
-                <th>Email &amp; Website chính thức</th>
-                <td>
-                  saigonfilmvn@gmail.com &nbsp;&bull;&nbsp;{" "}
-                  <strong>www.saigonfilm.vn</strong>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+          <div className="metro-legal-divider" aria-hidden="true" />
 
-        <div
-          className="photo-frame"
-          style={{
-            flex: 1,
-            minHeight: 0,
-            borderRadius: 12,
-            boxShadow: "0 10px 24px rgba(15, 20, 30, 0.14)",
-          }}
-        >
-          <img
-            src="/assets/images/g4_30.webp"
-            alt="Toàn cảnh TP. Hồ Chí Minh và tuyến tàu Metro hoàng hôn"
-            style={{ objectPosition: "center 62%" }}
-          />
-          <div className="photo-caption">
-            TP. Hồ Chí Minh &amp; Tuyến Metro — Nhịp sống đô thị năng động cùng
-            Sài Gòn Phim
+          <div className="metro-pyramid">
+            <div className="metro-pyramid-tier tier-1">
+              CÔNG TY CỔ PHẦN CÔNG NGHỆ TRUYỀN HÌNH SÀI GÒN PHIM
+            </div>
+            <div className="metro-pyramid-tier tier-2">
+              1/5E1 Ngô Tất Tố, Phường Thạnh Mỹ Tây, TP. Hồ Chí Minh
+            </div>
+            <div className="metro-pyramid-tier tier-3">
+              <span>
+                (028) 6684 9986 &nbsp;&bull;&nbsp; Hotline:{" "}
+                <strong style={{ color: "var(--red-dark)" }}>
+                  0918.995.991
+                </strong>
+              </span>
+            </div>
+            <div className="metro-pyramid-tier tier-4">
+              <span>
+                <strong>Nguyễn Văn Chung</strong> — Tổng Giám đốc
+              </span>
+            </div>
+            <div className="metro-pyramid-tier tier-5">
+              saigonfilmvn@gmail.com
+            </div>
+            <div className="metro-pyramid-tier tier-6">www.saigonfilm.vn</div>
+            <div className="metro-pyramid-apex" aria-hidden="true" />
           </div>
         </div>
       </div>

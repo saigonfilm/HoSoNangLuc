@@ -774,7 +774,7 @@ export function Page13Equipment() {
           <SaigonFilmLogo height={36} />
         </div>
 
-        <div className="sec-head" style={{ marginBottom: 14 }}>
+        <div className="sec-head" style={{ marginBottom: 20 }}>
           <h2 className="sec-title">
             NĂNG LỰC <span>MÁY MÓC, THIẾT BỊ</span> &amp; HẠ TẦNG
           </h2>
@@ -784,74 +784,74 @@ export function Page13Equipment() {
           </p>
         </div>
 
-        <div className="grid-4" style={{ gap: 10, marginBottom: 14 }}>
-          <div className="card" style={{ padding: "11px 12px" }}>
+        <div className="grid-4" style={{ gap: 12, marginBottom: 24 }}>
+          <div className="card" style={{ padding: "15px 14px" }}>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 11.8,
                 fontWeight: 800,
                 color: "var(--red)",
-                marginBottom: 3,
+                marginBottom: 5,
               }}
             >
               Hệ thống Máy quay
             </div>
             <div
-              style={{ fontSize: 10.8, color: "var(--ink)", lineHeight: 1.4 }}
+              style={{ fontSize: 11.2, color: "var(--ink)", lineHeight: 1.48 }}
             >
               Máy quay chuyên dụng 4K, <strong>Sony HDV-Z7</strong>,{" "}
               <strong>Betacam</strong>, Gimbal DJI Ronin, Flycam.
             </div>
           </div>
-          <div className="card" style={{ padding: "11px 12px" }}>
+          <div className="card" style={{ padding: "15px 14px" }}>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 11.8,
                 fontWeight: 800,
                 color: "var(--red)",
-                marginBottom: 3,
+                marginBottom: 5,
               }}
             >
               Bàn trộn &amp; Livestream
             </div>
             <div
-              style={{ fontSize: 10.8, color: "var(--ink)", lineHeight: 1.4 }}
+              style={{ fontSize: 11.2, color: "var(--ink)", lineHeight: 1.48 }}
             >
               Bàn đạo diễn hình Multi-Cam Switcher lưu động, phát sóng trực tiếp
               đa nền tảng.
             </div>
           </div>
-          <div className="card" style={{ padding: "11px 12px" }}>
+          <div className="card" style={{ padding: "15px 14px" }}>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 11.8,
                 fontWeight: 800,
                 color: "var(--red)",
-                marginBottom: 3,
+                marginBottom: 5,
               }}
             >
               Kiểm soát Hình ảnh
             </div>
             <div
-              style={{ fontSize: 10.8, color: "var(--ink)", lineHeight: 1.4 }}
+              style={{ fontSize: 11.2, color: "var(--ink)", lineHeight: 1.48 }}
             >
               Hệ thống Monitor chuyên dụng <strong>SWIT</strong> đa khung hình,
               truyền tín hiệu không dây.
             </div>
           </div>
-          <div className="card" style={{ padding: "11px 12px" }}>
+          <div className="card" style={{ padding: "15px 14px" }}>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 11.8,
                 fontWeight: 800,
                 color: "var(--red)",
-                marginBottom: 3,
+                marginBottom: 5,
               }}
             >
               Phòng Dựng Hậu Kỳ
             </div>
             <div
-              style={{ fontSize: 10.8, color: "var(--ink)", lineHeight: 1.4 }}
+              style={{ fontSize: 11.2, color: "var(--ink)", lineHeight: 1.48 }}
             >
               Hệ thống dựng phim phi tuyến tính, xử lý 2D/3D VFX, chỉnh màu
               &amp; phòng thu âm.
@@ -859,129 +859,30 @@ export function Page13Equipment() {
           </div>
         </div>
 
-        <div className="grid-3" style={{ gap: 12, marginBottom: 16 }}>
-          <div className="photo-frame" style={{ height: 224 }}>
+        <div className="grid-2" style={{ gap: 14, marginTop: "auto" }}>
+          <div className="photo-frame" style={{ height: 295 }}>
             <img
               src="/assets/images/g1_13.webp"
               alt="Bàn điều khiển phát sóng hội trường"
             />
-            <div className="photo-caption">
-              Bàn điều khiển phát sóng Multi-Cam sân khấu lớn
-            </div>
           </div>
-          <div className="photo-frame" style={{ height: 224 }}>
-            <img
-              src="/assets/images/g1_14.webp"
-              alt="Hệ thống bàn trộn lưu động ngoài trời"
-            />
-            <div className="photo-caption">
-              Trạm đạo diễn hình lưu động sự kiện ngoài trời
-            </div>
-          </div>
-          <div className="photo-frame" style={{ height: 224 }}>
+          <div className="photo-frame" style={{ height: 295 }}>
             <img
               src="/assets/images/g2_16.webp"
               alt="Trạm livestream sự kiện đêm"
             />
-            <div className="photo-caption">
-              Hệ thống Livestream &amp; ghi hình sự kiện ban đêm
-            </div>
           </div>
-          <div className="photo-frame" style={{ height: 224 }}>
+          <div className="photo-frame" style={{ height: 295 }}>
             <img
               src="/assets/images/g2_17.webp"
               alt="Monitor SWIT 4 góc quay"
             />
-            <div className="photo-caption">
-              Màn hình SWIT kiểm soát 4 góc máy trực tiếp
-            </div>
           </div>
-          <div className="photo-frame" style={{ height: 224 }}>
-            <img src="/assets/images/g3_21.webp" alt="Bàn switcher hội nghị" />
-            <div className="photo-caption">
-              Hệ thống trộn hình hội nghị – lễ kỷ niệm
-            </div>
-          </div>
-          <div className="photo-frame" style={{ height: 224 }}>
+          <div className="photo-frame" style={{ height: 295 }}>
             <img
               src="/assets/images/g2_15.webp"
               alt="Dựng phim hậu kỳ chuyên sâu"
             />
-            <div className="photo-caption">
-              Hạ tầng dựng phim hậu kỳ chuyên nghiệp
-            </div>
-          </div>
-        </div>
-
-        <div
-          className="card-dark"
-          style={{
-            marginTop: "auto",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 18,
-            padding: "16px 20px",
-          }}
-        >
-          <div style={{ flex: 1 }}>
-            <div
-              style={{
-                fontSize: 10,
-                fontWeight: 700,
-                letterSpacing: 2,
-                color: "#FFD782",
-                textTransform: "uppercase",
-                marginBottom: 4,
-              }}
-            >
-              Giải pháp Công nghệ Độc quyền
-            </div>
-            <div
-              style={{
-                fontSize: 16,
-                fontWeight: 900,
-                color: "#fff",
-                marginBottom: 5,
-              }}
-            >
-              HỆ THỐNG MẠNG TRUYỀN HÌNH NỘI BỘ DOANH NGHIỆP
-            </div>
-            <p
-              style={{
-                fontSize: 11.5,
-                color: "rgba(255,255,255,0.84)",
-                lineHeight: 1.52,
-              }}
-            >
-              Áp dụng chuyên biệt cho{" "}
-              <strong>hệ thống ngân hàng và các tập đoàn kinh tế lớn</strong> —
-              kiến tạo một kênh truyền hình riêng đồng bộ trên toàn hệ thống chi
-              nhánh, khai thác tối đa lợi thế hạ tầng sẵn có để tăng cường khả
-              năng phổ biến thông tin tới khách hàng với{" "}
-              <strong>chi phí thấp nhất</strong>.
-            </p>
-          </div>
-          <div
-            style={{
-              background: "var(--red)",
-              padding: "12px 16px",
-              borderRadius: 6,
-              textAlign: "center",
-              minWidth: 132,
-            }}
-          >
-            <div style={{ fontSize: 18, fontWeight: 900 }}>100%</div>
-            <div
-              style={{
-                fontSize: 10,
-                fontWeight: 700,
-                textTransform: "uppercase",
-                marginTop: 2,
-              }}
-            >
-              Chủ động thiết bị &amp; Ekip
-            </div>
           </div>
         </div>
       </div>
