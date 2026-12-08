@@ -1,9 +1,7 @@
 "use client";
 
 import React from "react";
-import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { SaigonFilmLogo } from "@/components/SaigonFilmLogo";
-import { EmbeddedPageVideo } from "./EmbeddedPageVideo";
 
 export function Page14TvPrograms() {
   return (
@@ -631,34 +629,131 @@ export function Page17LegalProfile() {
         <div className="top-bar">
           <div className="top-bar-left">
             <span className="top-bar-sec">
-              Thông Tin Pháp Lý &amp; Năng Lực Hợp Tác
+              Thông Tin Pháp Lý &amp; Liên Hệ
             </span>
           </div>
           <SaigonFilmLogo height={36} />
         </div>
 
-        <div className="sec-head" style={{ marginBottom: 16 }}>
+        {/* Hero Brand, Slogan, Thank-you Note & Website QR Code */}
+        <div
+          style={{
+            position: "relative",
+            borderRadius: 14,
+            overflow: "hidden",
+            background:
+              "linear-gradient(145deg, #101218 0%, #1B1F29 52%, #680E17 100%)",
+            color: "#FFFFFF",
+            padding: "20px 24px",
+            marginBottom: 18,
+            border: "1px solid rgba(255, 215, 130, 0.28)",
+            boxShadow: "0 12px 28px rgba(15, 20, 30, 0.16)",
+          }}
+        >
+          <img
+            src="/assets/images/landmark81-spread.webp"
+            alt=""
+            aria-hidden="true"
+            className="cover-bg-photo"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              opacity: 0.14,
+              pointerEvents: "none",
+            }}
+          />
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
+              display: "grid",
+              gridTemplateColumns: "1fr 144px",
+              gap: 20,
+              alignItems: "center",
+            }}
+          >
+            <div>
+              <div style={{ marginBottom: 10 }}>
+                <SaigonFilmLogo height={44} withBadge />
+              </div>
+              <div
+                style={{
+                  fontSize: 10,
+                  fontWeight: 800,
+                  letterSpacing: 2.8,
+                  color: "#FFD782",
+                  textTransform: "uppercase",
+                  marginBottom: 5,
+                }}
+              >
+                “CHỌN LỐI TIÊN PHONG”
+              </div>
+              <h2
+                style={{
+                  fontSize: 20.5,
+                  fontWeight: 900,
+                  lineHeight: 1.2,
+                  margin: 0,
+                  color: "#FFFFFF",
+                }}
+              >
+                SẴN SÀNG ĐỒNG HÀNH CÙNG THƯƠNG HIỆU CỦA BẠN
+              </h2>
+              <p
+                style={{
+                  fontSize: 11.8,
+                  fontStyle: "italic",
+                  color: "rgba(255,255,255,0.88)",
+                  marginTop: 7,
+                  marginBottom: 0,
+                  lineHeight: 1.5,
+                }}
+              >
+                “Chân thành cảm ơn Quý Khách hàng và Đối tác đã tin tưởng đồng
+                hành cùng Sài Gòn Phim trên hành trình kiến tạo giá trị thương
+                hiệu.”
+              </p>
+            </div>
+
+            <div className="back-qr-card" style={{ padding: "9px 9px 8px" }}>
+              <img
+                src="/assets/images/qr-saigonfilm.webp"
+                alt="Mã QR Website chính thức www.saigonfilm.vn"
+                style={{ width: 116, height: 116 }}
+              />
+              <div>
+                <div className="back-qr-title">Quét mã QR</div>
+                <div className="back-qr-url">saigonfilm.vn</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="sec-head" style={{ marginBottom: 12 }}>
           <h2 className="sec-title">
-            THÔNG TIN <span>PHÁP LÝ</span> &amp; NĂNG LỰC HỢP TÁC
+            THÔNG TIN <span>PHÁP LÝ</span> &amp; LIÊN HỆ
           </h2>
           <p className="sec-subtitle">
-            Thông tin pháp nhân minh bạch và năng lực sẵn sàng đáp ứng các dự án
-            truyền thông, sự kiện và gói thầu chuyên nghiệp.
+            Thông tin pháp nhân minh bạch và kênh liên hệ chính thức của Công ty
+            Cổ phần Công nghệ Truyền hình Sài Gòn Phim.
           </p>
         </div>
 
         <div
           style={{
             border: "1px solid var(--line)",
-            borderRadius: 8,
+            borderRadius: 10,
             overflow: "hidden",
-            marginBottom: 20,
+            marginBottom: 18,
           }}
         >
           <table className="legal-table">
             <tbody>
               <tr>
-                <th>Tên doanh nghiệp (Tiếng Việt)</th>
+                <th>Tên doanh nghiệp</th>
                 <td>
                   <strong>
                     CÔNG TY CỔ PHẦN CÔNG NGHỆ TRUYỀN HÌNH SÀI GÒN PHIM
@@ -666,20 +761,10 @@ export function Page17LegalProfile() {
                 </td>
               </tr>
               <tr>
-                <th>Tên thương hiệu / Giao dịch</th>
+                <th>Tên người đại diện</th>
                 <td>
-                  <strong>SAI GON FILM PRODUCTIONS (SaigonFilm)</strong>
+                  <strong>Nguyễn Văn Chung</strong> — Tổng Giám đốc
                 </td>
-              </tr>
-              <tr>
-                <th>Khẩu hiệu (Slogan)</th>
-                <td>
-                  <em>“Chọn lối tiên phong” — Leading Choice</em>
-                </td>
-              </tr>
-              <tr>
-                <th>Thời điểm thành lập</th>
-                <td>Tháng 01 năm 2008</td>
               </tr>
               <tr>
                 <th>Trụ sở chính</th>
@@ -701,135 +786,27 @@ export function Page17LegalProfile() {
                   <strong>www.saigonfilm.vn</strong>
                 </td>
               </tr>
-              <tr>
-                <th>Lĩnh vực đăng ký hoạt động chính</th>
-                <td>
-                  Sản xuất &amp; phát hành phim điện ảnh, phim quảng cáo (TVC),
-                  phim tài liệu, phóng sự, chương trình truyền hình; Dịch vụ
-                  quảng cáo &amp; truyền hình nội bộ; Tổ chức sự kiện &amp;
-                  Livestream; Tư vấn chiến lược kinh doanh &amp; truyền thông;
-                  Nghiên cứu thị trường; Thi công pano, hộp đèn, bảng hiệu, màn
-                  hình LED.
-                </td>
-              </tr>
             </tbody>
           </table>
         </div>
 
         <div
+          className="photo-frame"
           style={{
-            fontSize: 13,
-            fontWeight: 800,
-            color: "var(--noir)",
-            textTransform: "uppercase",
-            marginBottom: 11,
-            borderLeft: "4px solid var(--red)",
-            paddingLeft: 10,
+            flex: 1,
+            minHeight: 0,
+            borderRadius: 12,
+            boxShadow: "0 10px 24px rgba(15, 20, 30, 0.14)",
           }}
         >
-          LỢI THẾ NĂNG LỰC KHI THAM GIA DỰ ÁN &amp; ĐẤU THẦU
-        </div>
-
-        <div className="grid-2" style={{ gap: 12, marginBottom: 18 }}>
-          <div
-            className="card-white"
-            style={{ borderLeft: "4px solid var(--red)" }}
-          >
-            <div
-              style={{
-                fontSize: 12.5,
-                fontWeight: 800,
-                color: "var(--noir)",
-                marginBottom: 4,
-              }}
-            >
-              01. Pháp nhân uy tín &amp; Bề dày từ 2008
-            </div>
-            <p
-              style={{ fontSize: 11.3, color: "var(--muted)", lineHeight: 1.5 }}
-            >
-              Hơn 18 năm hoạt động ổn định trong ngành truyền hình – truyền
-              thông, sở hữu kinh nghiệm thực thi phong phú với cơ quan nhà nước,
-              ngân hàng và tập đoàn lớn.
-            </p>
-          </div>
-          <div
-            className="card-white"
-            style={{ borderLeft: "4px solid var(--noir)" }}
-          >
-            <div
-              style={{
-                fontSize: 12.5,
-                fontWeight: 800,
-                color: "var(--noir)",
-                marginBottom: 4,
-              }}
-            >
-              02. Quy trình khép kín — Chủ động tiến độ
-            </div>
-            <p
-              style={{ fontSize: 11.3, color: "var(--muted)", lineHeight: 1.5 }}
-            >
-              Làm chủ toàn bộ chuỗi giá trị từ khảo sát, biên tập kịch bản,
-              thiết bị ghi hình 4K, bàn trộn livestream đến hậu kỳ và book sóng
-              phát thanh – truyền hình.
-            </p>
-          </div>
-          <div
-            className="card-white"
-            style={{ borderLeft: "4px solid var(--noir)" }}
-          >
-            <div
-              style={{
-                fontSize: 12.5,
-                fontWeight: 800,
-                color: "var(--noir)",
-                marginBottom: 4,
-              }}
-            >
-              03. Đội ngũ Chuyên gia Quốc tế &amp; Bản địa
-            </div>
-            <p
-              style={{ fontSize: 11.3, color: "var(--muted)", lineHeight: 1.5 }}
-            >
-              Kết hợp tư duy đạo diễn chuẩn Hollywood cùng đội ngũ cố vấn từng
-              giữ vị trí lãnh đạo tại TNS Media Vietnam, đảm bảo cả nghệ thuật
-              lẫn hiệu quả thị trường.
-            </p>
-          </div>
-          <div
-            className="card-white"
-            style={{ borderLeft: "4px solid var(--red)" }}
-          >
-            <div
-              style={{
-                fontSize: 12.5,
-                fontWeight: 800,
-                color: "var(--noir)",
-                marginBottom: 4,
-              }}
-            >
-              04. Năng lực Tài chính &amp; Hồ sơ Minh bạch
-            </div>
-            <p
-              style={{ fontSize: 11.3, color: "var(--muted)", lineHeight: 1.5 }}
-            >
-              Đáp ứng đầy đủ năng lực tài chính triển khai dự án quy mô lớn; sẵn
-              sàng cung cấp Giấy chứng nhận ĐKKD, báo cáo tài chính và hợp đồng
-              tương tự theo yêu cầu gói thầu.
-            </p>
-          </div>
-        </div>
-
-        <div className="card-accent" style={{ marginTop: "auto" }}>
-          <div
-            style={{ fontSize: 11.2, color: "var(--ink)", lineHeight: 1.55 }}
-          >
-            <strong>Lưu ý dành cho Quý Đối tác &amp; Chủ đầu tư:</strong> Bản
-            sao chứng thực Giấy chứng nhận Đăng ký Doanh nghiệp, Báo cáo tài
-            chính các năm gần nhất và bộ hồ sơ hợp đồng tương tự sẽ được đính
-            kèm đầy đủ theo từng hồ sơ dự thầu hoặc yêu cầu thẩm định năng lực
-            cụ thể.
+          <img
+            src="/assets/images/g4_30.webp"
+            alt="Toàn cảnh TP. Hồ Chí Minh và tuyến tàu Metro hoàng hôn"
+            style={{ objectPosition: "center 62%" }}
+          />
+          <div className="photo-caption">
+            TP. Hồ Chí Minh &amp; Tuyến Metro — Nhịp sống đô thị năng động cùng
+            Sài Gòn Phim
           </div>
         </div>
       </div>
@@ -853,298 +830,26 @@ export function Page18BackCover({
   isActive?: boolean;
   soundEnabled?: boolean;
 }) {
-  const stopFlip = (e: React.SyntheticEvent) => {
-    e.stopPropagation();
-  };
+  void isStaticPreview;
+  void isActive;
+  void soundEnabled;
 
   return (
     <section className="profile-page back-cover" id="page-18">
-      {/* Subtle atmospheric skyline + cinema filmstrip & geometric accents */}
-      <img
-        src="/assets/images/landmark81-spread.webp"
-        alt=""
-        aria-hidden="true"
-        className="back-bg-photo cover-bg-photo"
-      />
-      <div className="back-bg-overlay" aria-hidden="true" />
-      <div className="back-geo-accent" aria-hidden="true" />
-      <div className="back-filmstrip-right" aria-hidden="true" />
-      <div className="cover-red-band" />
+      {/* Mirrored crimson geometric anchor blocks matching front cover */}
+      <div className="back-red-block back-red-block-1" aria-hidden="true" />
+      <div className="back-red-block back-red-block-2" aria-hidden="true" />
+      <div className="back-red-block back-red-block-3" aria-hidden="true" />
 
-      <div className="back-inner">
-        {/* Top bar */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <span
-            style={{
-              fontSize: 10,
-              fontWeight: 700,
-              letterSpacing: 2.2,
-              color: "#FFD782",
-              textTransform: "uppercase",
-            }}
-          >
-            SAI GON FILM PRODUCTIONS &bull; EST. 2008
-          </span>
-          <span
-            style={{
-              fontSize: 10,
-              fontWeight: 700,
-              letterSpacing: 1.6,
-              color: "rgba(255,255,255,0.72)",
-            }}
-          >
-            TP. HỒ CHÍ MINH &bull; SAIGONFILM.VN
-          </span>
-        </div>
+      {/* Subtle diagonal geometric diamond echoes matching front cover mosaic */}
+      <div className="back-soft-diamond back-soft-diamond-1" aria-hidden="true" />
+      <div className="back-soft-diamond back-soft-diamond-2" aria-hidden="true" />
+      <div className="back-soft-diamond back-soft-diamond-3" aria-hidden="true" />
+      <div className="back-outline-diamond back-outline-diamond-1" aria-hidden="true" />
+      <div className="back-outline-diamond back-outline-diamond-2" aria-hidden="true" />
 
-        {/* Hero Brand & Headline */}
-        <div style={{ textAlign: "center" }}>
-          <div style={{ marginBottom: 8 }}>
-            <SaigonFilmLogo height={54} withBadge />
-          </div>
-          <div
-            style={{
-              fontSize: 10,
-              fontWeight: 800,
-              letterSpacing: 3,
-              color: "#FFD782",
-              textTransform: "uppercase",
-              marginBottom: 5,
-            }}
-          >
-            “CHỌN LỐI TIÊN PHONG”
-          </div>
-          <h2
-            style={{
-              fontSize: 22.5,
-              fontWeight: 900,
-              lineHeight: 1.18,
-              maxWidth: 560,
-              margin: "0 auto",
-            }}
-          >
-            SẴN SÀNG ĐỒNG HÀNH CÙNG THƯƠNG HIỆU CỦA BẠN
-          </h2>
-          <p
-            style={{
-              fontSize: 11.8,
-              fontStyle: "italic",
-              color: "rgba(255,255,255,0.86)",
-              marginTop: 6,
-              maxWidth: 520,
-              marginLeft: "auto",
-              marginRight: "auto",
-              lineHeight: 1.45,
-            }}
-          >
-            “Chân thành cảm ơn Quý Khách hàng và Đối tác đã tin tưởng đồng hành
-            cùng Sài Gòn Phim trên hành trình kiến tạo giá trị thương hiệu.”
-          </p>
-        </div>
-
-        {/* 4 Key Authority Metrics Strip */}
-        <div className="back-metrics-strip">
-          <div className="back-metric-item">
-            <div className="back-metric-num">18+ NĂM</div>
-            <div className="back-metric-lbl">Kinh nghiệm từ 01/2008</div>
-          </div>
-          <div className="back-metric-item">
-            <div className="back-metric-num">500+ DỰ ÁN</div>
-            <div className="back-metric-lbl">Phim, TVC &amp; Sự kiện</div>
-          </div>
-          <div className="back-metric-item">
-            <div className="back-metric-num">15+ ĐÀI TH</div>
-            <div className="back-metric-lbl">VTV, HTV &amp; Toàn quốc</div>
-          </div>
-          <div className="back-metric-item">
-            <div className="back-metric-num">CHUẨN 4K</div>
-            <div className="back-metric-lbl">Quy trình sản xuất khép kín</div>
-          </div>
-        </div>
-
-        {/* Showreel Video Frame */}
-        <div className="back-video-shell">
-          <EmbeddedPageVideo
-            src="/videos/videocuoi.mp4"
-            poster="/assets/images/g4_37_clean.webp"
-            frameClassName="back-video-frame"
-            isStaticPreview={isStaticPreview}
-            isActive={isActive}
-            soundEnabled={soundEnabled}
-            staticImageSrc="/assets/images/g4_37_clean.webp"
-            alt="Sai Gon Film Showreel"
-          />
-        </div>
-
-        {/* 6 Core Services Strip */}
-        <div>
-          <div
-            style={{
-              fontSize: 9.5,
-              fontWeight: 800,
-              letterSpacing: 2,
-              textTransform: "uppercase",
-              color: "rgba(255,215,130,0.9)",
-              textAlign: "center",
-              marginBottom: 6,
-            }}
-          >
-            HỆ SINH THÁI DỊCH VỤ TRỌN GÓI
-          </div>
-          <div className="back-services-strip">
-            <div className="back-service-pill">Sản xuất Phim &amp; TVC 4K</div>
-            <div className="back-service-pill">Chương trình Truyền hình</div>
-            <div className="back-service-pill">Sự kiện &amp; Livestream</div>
-            <div className="back-service-pill">Tư vấn &amp; Nghiên cứu TT</div>
-            <div className="back-service-pill">Thi công Pano &amp; LED</div>
-            <div className="back-service-pill">Truyền thông OCOP</div>
-          </div>
-        </div>
-
-        {/* Direct Contact + Scannable QR Code */}
-        <div>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "baseline",
-              gap: 10,
-            }}
-          >
-            <div>
-              <div
-                style={{
-                  fontSize: 10.2,
-                  fontWeight: 800,
-                  letterSpacing: 1.8,
-                  textTransform: "uppercase",
-                  color: "#FFD782",
-                  marginBottom: 2,
-                }}
-              >
-                THÔNG TIN LIÊN HỆ TRỰC TIẾP
-              </div>
-              <div
-                style={{
-                  fontSize: 15.5,
-                  fontWeight: 900,
-                  color: "#fff",
-                }}
-              >
-                CÔNG TY CP CÔNG NGHỆ TRUYỀN HÌNH SÀI GÒN PHIM
-              </div>
-            </div>
-          </div>
-
-          <div className="back-contact-wrap">
-            <div className="contact-grid">
-              <div className="contact-card">
-                <div className="contact-lbl">
-                  <MapPin size={11} />
-                  <span>Trụ sở chính</span>
-                </div>
-                <div className="contact-val">
-                  1/5E1 Ngô Tất Tố, Phường Thạnh Mỹ Tây, TP. Hồ Chí Minh
-                </div>
-              </div>
-              <div className="contact-card">
-                <div className="contact-lbl">
-                  <Phone size={11} />
-                  <span>Điện thoại &amp; Hotline</span>
-                </div>
-                <div className="contact-val">
-                  Tel:{" "}
-                  <a
-                    href="tel:02866849986"
-                    onMouseDown={stopFlip}
-                    onPointerDown={stopFlip}
-                    onClick={stopFlip}
-                  >
-                    08 66849986
-                  </a>
-                  <br />
-                  Hotline:{" "}
-                  <a
-                    href="tel:0918995991"
-                    onMouseDown={stopFlip}
-                    onPointerDown={stopFlip}
-                    onClick={stopFlip}
-                  >
-                    0918.995.991
-                  </a>
-                </div>
-              </div>
-              <div className="contact-card">
-                <div className="contact-lbl">
-                  <Mail size={11} />
-                  <span>Email liên hệ</span>
-                </div>
-                <div className="contact-val">
-                  <a
-                    href="mailto:saigonfilmvn@gmail.com"
-                    onMouseDown={stopFlip}
-                    onPointerDown={stopFlip}
-                    onClick={stopFlip}
-                  >
-                    saigonfilmvn@gmail.com
-                  </a>
-                </div>
-              </div>
-              <div className="contact-card">
-                <div className="contact-lbl">
-                  <Globe size={11} />
-                  <span>Website chính thức</span>
-                </div>
-                <div className="contact-val">
-                  <a
-                    href="https://www.saigonfilm.vn"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseDown={stopFlip}
-                    onPointerDown={stopFlip}
-                    onClick={stopFlip}
-                  >
-                    www.saigonfilm.vn
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="back-qr-card">
-              <img
-                src="/assets/images/qr-saigonfilm.webp"
-                alt="Mã QR Website chính thức www.saigonfilm.vn"
-              />
-              <div>
-                <div className="back-qr-title">Quét mã QR</div>
-                <div className="back-qr-url">saigonfilm.vn</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div
-          style={{
-            borderTop: "1px solid rgba(255,255,255,0.16)",
-            paddingTop: 10,
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            fontSize: 10,
-            color: "rgba(255,255,255,0.68)",
-          }}
-        >
-          <span>&copy; SAI GON FILM PRODUCTIONS &bull; MST: 0313667659</span>
-          <span>HỒ SƠ NĂNG LỰC DOANH NGHIỆP &bull; TRANG 16</span>
-        </div>
-      </div>
+      {/* Crisp crimson spine bar along the right edge */}
+      <div className="back-red-spine" aria-hidden="true" />
     </section>
   );
 }

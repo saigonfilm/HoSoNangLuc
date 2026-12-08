@@ -21,17 +21,20 @@ export function Page03OpenLetter() {
           <SaigonFilmLogo height={36} />
         </div>
 
-        <div style={{ marginBottom: 18 }}>
-          <div className="letter-title-box">THƯ NGỎ</div>
-          <div className="letter-salutation">
-            Kính gửi: Quý Khách hàng và Quý Đối tác,
+        <div style={{ marginBottom: 14 }}>
+          <div className="letter-title-box" style={{ marginBottom: 0 }}>
+            THƯ NGỎ
           </div>
         </div>
 
         <div
           className="letter-body"
-          style={{ fontSize: 13.8, lineHeight: 1.84, gap: 16 }}
+          style={{ fontSize: 13.5, lineHeight: 1.78, gap: 14 }}
         >
+          <div className="letter-salutation">
+            Kính gửi: Quý Khách hàng và Quý Đối tác,
+          </div>
+
           <p>
             Lời đầu tiên, thay mặt{" "}
             <strong>
@@ -56,7 +59,7 @@ export function Page03OpenLetter() {
 
           <div
             className="letter-quote"
-            style={{ fontSize: 14, padding: "16px 20px", lineHeight: 1.7 }}
+            style={{ fontSize: 13.8, padding: "14px 18px", lineHeight: 1.68 }}
           >
             “Với khẩu hiệu <strong>‘Chọn lối tiên phong’ (Leading Choice)</strong>
             , SaigonFilm mong muốn cùng Quý Đối tác kiến tạo những giải pháp
@@ -330,8 +333,8 @@ export function PageBusinessLicense() {
           <div
             className="photo-frame"
             style={{
-              height: 750,
-              width: 536,
+              height: 826,
+              width: 584,
               background: "#FFFFFF",
               padding: 8,
               border: "1.5px solid #D5DAE2",
@@ -347,33 +350,6 @@ export function PageBusinessLicense() {
                 objectFit: "contain",
               }}
             />
-          </div>
-        </div>
-
-        <div className="grid-3" style={{ gap: 10, marginTop: 14 }}>
-          <div className="card" style={{ padding: "9px 12px", textAlign: "center" }}>
-            <div style={{ fontSize: 9.5, fontWeight: 700, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 0.6 }}>
-              Mã số doanh nghiệp
-            </div>
-            <div style={{ fontSize: 13, fontWeight: 900, color: "var(--red)", marginTop: 2 }}>
-              0313667659
-            </div>
-          </div>
-          <div className="card" style={{ padding: "9px 12px", textAlign: "center" }}>
-            <div style={{ fontSize: 9.5, fontWeight: 700, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 0.6 }}>
-              Vốn điều lệ
-            </div>
-            <div style={{ fontSize: 13, fontWeight: 900, color: "var(--noir)", marginTop: 2 }}>
-              4.700.000.000 VNĐ
-            </div>
-          </div>
-          <div className="card" style={{ padding: "9px 12px", textAlign: "center" }}>
-            <div style={{ fontSize: 9.5, fontWeight: 700, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 0.6 }}>
-              Đại diện pháp luật
-            </div>
-            <div style={{ fontSize: 12.5, fontWeight: 900, color: "var(--noir)", marginTop: 2 }}>
-              Nguyễn Văn Chung
-            </div>
           </div>
         </div>
       </div>
