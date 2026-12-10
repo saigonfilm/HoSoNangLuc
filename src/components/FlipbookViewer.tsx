@@ -829,7 +829,7 @@ export default function FlipbookViewer() {
             </button>
 
             <a
-              href="/downloads/Ho_So_Nang_Luc_SaigonFilm_2026.pdf"
+              href="/downloads/Ho_So_Nang_Luc_SaigonFilm_2026.pdf?v=20261210"
               download="Ho_So_Nang_Luc_SaigonFilm_2026.pdf"
               className="hdr-btn primary"
               title="Tải file PDF Hồ Sơ Năng Lực"
@@ -1433,7 +1433,7 @@ export default function FlipbookViewer() {
         )}
       </div>
 
-      {/* ==================== PRINT-ONLY FULL 18-PAGE A4 DOCUMENT ==================== */}
+      {/* ==================== PRINT-ONLY FULL 16-PAGE A4 DOCUMENT ==================== */}
       <div className="print-document" aria-hidden="true">
         {PROFILE_PAGES_META.map((meta) => (
           <div key={meta.pageNumber} className="print-page-break">

@@ -1009,7 +1009,34 @@ body {
   right: 18px;
 }
 
-/* ==================== PRINT-ONLY FULL 18-PAGE A4 SHEET ==================== */
+/* ==================== PDF EXPORT SHEET (EXACT 794x1123 A4 STACK) ==================== */
+html:has(.pdf-export-root),
+body:has(.pdf-export-root) {
+  width: 794px;
+  height: auto;
+  overflow: visible;
+  background: #ffffff;
+}
+
+.pdf-export-root {
+  width: 794px;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pdf-export-sheet {
+  width: 794px;
+  height: 1123px;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* ==================== PRINT-ONLY FULL A4 SHEET ==================== */
 .print-document {
   display: none;
 }
